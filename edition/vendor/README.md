@@ -1,0 +1,1 @@
+Page curl: @gullabs/flipbook-core 3.2.6, distributed under MPL-2.0. Upstream source: https://github.com/gul-labs/flipbook — package distribution and corresponding source: https://www.npmjs.com/package/@gullabs/flipbook-core/v/3.2.6

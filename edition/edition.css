@@ -41,3 +41,36 @@ dialog{width:min(90vw,480px);max-height:78dvh;overflow:auto;border:1px solid #a8
 }
 /* Orthographic projection keeps the adjoining strips on the same seam. */
 .curl{perspective:none;transform-style:flat}
+/* The curl engine owns leaf clipping, position and dynamic shadows. */
+.sheets.stf__parent{display:block;direction:ltr;overflow:hidden}
+.sheets.stf__parent:after{display:none}
+.sheets.stf__parent .leaf{direction:rtl;overflow:hidden;box-shadow:none}
+.sheets.stf__parent .replica-content{height:100%;overflow:auto;scrollbar-width:thin}
+.sheets.stf__parent .picture-leaf .replica-content{overflow:visible}
+.corner,.curl{display:none!important}
+/* The paper follows the milky ground in the illustrations; green belongs to the cover. */
+:root{background:#e9ebe5;--paper:#f9f8ef;--ink:#242c24;--gold:#83714d;color:var(--ink)}
+.binding{background:#f9f8ef;box-shadow:0 10px 24px #24322525,0 2px 0 #c9cec2;padding-inline:1px}
+.sheets.stf__parent{background:#f9f8ef}
+.sheets.stf__parent .leaf{background-color:#f9f8ef!important;color:#242c24}
+.rail{color:#3e4a3d}.round{background:#f4f5ed;border-color:#a5ae9e;color:#344136}.folio{color:#4d5c4d}
+.leaf .kicker,.leaf blockquote{color:#576452}.leaf blockquote{border-color:#aaa182}
+dialog{background:#faf9f0;border-color:#a1ab9c;color:#273128}dialog::backdrop{background:#26332939}
+.picture-leaf .illustrated img{mix-blend-mode:normal}
+.painted-leaf .illustrated{height:100dvh;inset-inline:calc(-1 * var(--inset))}
+.painted-leaf .illustrated img{height:100%;max-height:none;object-fit:contain;mask-image:linear-gradient(#000 76%,transparent 97%);-webkit-mask-image:linear-gradient(#000 76%,transparent 97%)}
+.painted-leaf .replica-content>.kicker{margin-top:clamp(220px,53dvh,600px)}
+@media(max-width:680px),(orientation:portrait){.painted-leaf .replica-content>.kicker{margin-top:min(54dvh,103vw)}}
+@media(min-width:681px) and (orientation:landscape){
+ .binding:after{content:"";position:absolute;z-index:2;pointer-events:none;top:0;bottom:5px;left:calc(50% - 13px);width:26px;background:linear-gradient(90deg,transparent,#29392a17 44%,#29392a31 50%,#fffdf1a6 53%,transparent)}
+ .painted-leaf .replica-content>.kicker{margin-top:clamp(220px,57dvh,630px)}
+}
+@media(max-width:680px),(orientation:portrait){
+ .painted-leaf .replica-content{justify-content:flex-start}
+ .painted-leaf .replica-content>.kicker{margin-top:min(52dvh,96vw)}
+}
+.spot-leaf .replica-content{display:block;min-height:0;overflow:visible}
+.spot-leaf .replica-content>.kicker{margin-top:0}
+.spot-leaf .illustrated{position:static;float:left;width:57%;height:auto;z-index:auto;margin:6px -2px 7px 14px;shape-outside:polygon(18% 0,100% 0,100% 100%,0 100%,0 76%,5% 40%);shape-margin:8px}
+.spot-leaf .illustrated img{width:100%;height:auto;max-height:none;mask-image:none;-webkit-mask-image:none}
+.spot-leaf p{margin-top:.7em}
