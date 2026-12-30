@@ -9,3 +9,35 @@ dialog{width:min(90vw,480px);max-height:78dvh;overflow:auto;border:1px solid #a8
 .picture-leaf p{font-size:clamp(19px,1.8vw,23px)}
 .leaf{background:repeating-linear-gradient(23deg,#91765404 0 1px,transparent 1px 7px),radial-gradient(ellipse at 55% 35%,#fffbef,#f6ebd4)}
 @media(max-width:680px){.picture-leaf{--inset:18px}.picture-leaf .illustrated img{height:clamp(160px,37dvh,375px)}}
+@media(pointer:fine){.leaf{cursor:grab}.mouse-turn,.mouse-turn .leaf{cursor:grabbing;user-select:none}}
+/* Full-height book block; the furniture is printed inside the leaf margins. */
+.book-open main{padding:max(3px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));align-items:start}
+.reading{position:relative;width:min(100%,calc((100dvh - 8px) * 1.43));margin-inline:auto}
+.sheets{height:calc(100dvh - max(3px,env(safe-area-inset-top)) - max(4px,env(safe-area-inset-bottom)) - 5px)}
+.reading>.rail{position:absolute;z-index:6;inset-inline:7px;pointer-events:none}
+.reading>.rail button{pointer-events:auto}
+.reading>header{top:3px}.reading>.folio{bottom:3px;min-height:43px}
+.leaf{padding-block:clamp(50px,7vh,78px) clamp(45px,6vh,64px)}
+.page-num{visibility:hidden}
+.folio{color:#77633e;font-size:.7rem}.folio button{font-size:1rem}
+.corner{position:absolute;bottom:5px;display:block;width:45px;height:45px;pointer-events:none;z-index:2;opacity:.58}
+.corner-next{left:3px;background:linear-gradient(135deg,transparent 50%,#b9a47828 51%,#ae915733);transform:scaleX(-1)}
+.corner-prev{right:3px;background:linear-gradient(135deg,transparent 50%,#b9a47828 51%,#ae915733)}
+.picture-leaf{isolation:isolate;--inner:clamp(20px,4vw,54px)}
+.picture-leaf .replica-content{position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
+.picture-leaf .illustrated{position:absolute;inset:calc(-1 * clamp(50px,7vh,78px)) calc(-1 * var(--inset)) auto;z-index:-1;margin:0;height:72dvh;pointer-events:none}
+.picture-leaf .illustrated img{width:100%;height:100%;max-height:none;object-fit:contain;object-position:center top;mask-image:linear-gradient(to bottom,#000 0%,#000 61%,#000b 73%,transparent 96%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 61%,#000b 73%,transparent 96%);mix-blend-mode:multiply}
+.picture-leaf .illustrated figcaption{position:absolute;inset:auto var(--inset) 0;display:none}
+.picture-leaf .replica-content>.kicker{margin-top:clamp(180px,45dvh,470px)}
+.picture-leaf h2{margin-block:.12em .22em}
+.picture-leaf p{margin-block:0 .3em}
+.cover img{mask-image:radial-gradient(ellipse at center,#000 48%,#000f 61%,#000b 71%,transparent 87%);-webkit-mask-image:radial-gradient(ellipse at center,#000 48%,#000f 61%,#000b 71%,transparent 87%)}
+@media(max-width:680px),(orientation:portrait){
+ .reading{width:min(100%,calc((100dvh - 8px) * .78))}
+ .sheets{grid-template-columns:minmax(0,1fr)}
+ .sheets:after{display:none}
+ .picture-leaf .illustrated{height:66dvh}
+ .picture-leaf .replica-content>.kicker{margin-top:clamp(150px,42dvh,430px)}
+}
+/* Orthographic projection keeps the adjoining strips on the same seam. */
+.curl{perspective:none;transform-style:flat}

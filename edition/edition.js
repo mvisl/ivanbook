@@ -6,7 +6,7 @@ const binding=document.querySelector('#binding');
 const lookup=document.querySelector('#lookup');
 const query=document.querySelector('#query');
 const matches=document.querySelector('#matches');
-const narrow=matchMedia('(max-width:680px)');
+const narrow=matchMedia('(max-width:680px), (orientation: portrait)');
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 const pages=[
  {chapter:'البداية',title:'الأمان والعلاقة',label:'الفصل الأول',text:['إلا شاور ولا عطاك شي حاجة، جاوبيه بنظرة وكلمة واستناي الرد ديالو. تبعي الحاجة اللي شدات انتباهو، حتى إلا كانت غير معلقة.','خصصي وقت قصير كل نهار للعب اللي هو كيختار. خليه يقود اللعب، ووصفي شنو كيدير بلا ما تصححي كل حركة.'],quote:'تبعي الحاجة اللي شدات انتباهو.'},
@@ -40,7 +40,7 @@ function leaf(at){
   const img=new Image();
   img.src=data.image;img.alt=data.alt;
   const caption=document.createElement('figcaption');caption.textContent=data.caption;
-  figure.append(img,caption);content.append(figure);
+  figure.append(img,caption);content.prepend(figure);
  }else add('i','','ornament').setAttribute('aria-hidden','true');
  for(const text of data.text)add('p',text);
  if(data.quote)add('blockquote',data.quote);
@@ -65,14 +65,14 @@ function go(at){
  show(index);update();route(index);
 }
 function open(at){
- cover.hidden=true;reading.hidden=false;go(at);
+ cover.hidden=true;reading.hidden=false;document.body.classList.add('book-open');go(at);
 }
 function prepare(direction){
  const to=index+direction*step();
  if(turn||to<0||to>=pages.length||calm.matches)return false;
  const outgoing=[...sheets.children];
  const origin=sheets.getBoundingClientRect();
- const page=outgoing[narrow.matches?0:direction>0?0:1];
+ const page=outgoing[narrow.matches?0:direction>0?1:0];
  const rect=page.getBoundingClientRect();
  const width=rect.width,height=rect.height,fromX=rect.left-origin.left;
  const stripCount=12, stripWidth=width/stripCount;
@@ -80,7 +80,7 @@ function prepare(direction){
  for(let i=0;i<stripCount;i++){
   const strip=document.createElement('div');
   strip.className='curl-strip';
-  strip.style.width=`${stripWidth+1.1}px`;
+  strip.style.width=`${stripWidth+2}px`;
   const copy=page.cloneNode(true);
   copy.style.width=`${width}px`;copy.style.height=`${height}px`;
   copy.style.left=`${-i*stripWidth}px`;
@@ -98,18 +98,19 @@ function draw(progress){
  if(!turn)return;
  turn.progress=progress;
  const {direction,fromX,width,stripCount,stripWidth,strips}=turn;
- let cursor=direction>0?fromX:fromX+width;
+ 
+ let cursor=direction>0?fromX+width*progress*.72:fromX+width-width*progress*.72;
  for(let k=0;k<stripCount;k++){
   const n=direction>0?k:stripCount-1-k;
   const portion=k/(stripCount-1);
-  const angle=progress*(.8+portion*2.4);
-  const projected=Math.cos(angle);
+  const angle=progress*(1.12+portion*1.9);
+  const projected=Math.max(.06,Math.cos(angle));
   const strip=strips[n];
   const dx=direction>0?cursor:cursor-stripWidth*projected;
   strip.style.left=`${dx}px`;
-  strip.style.transform=`translateZ(${Math.sin(angle)*progress*width*.22}px) rotateY(${direction*-angle}rad)`;
+  strip.style.transform=`rotateY(${direction*-angle}rad)`;
   strip.style.zIndex=String(stripCount-k);
-  strip.style.setProperty('--shade',String(Math.sin(angle)*.28));
+  strip.style.setProperty('--shade',String(Math.sin(angle)*.39));
   strip.style.visibility=angle>1.57?'hidden':'visible';
   cursor+=direction*stripWidth*projected;
  }
@@ -117,7 +118,7 @@ function draw(progress){
 function settle(complete){
  if(!turn)return;
  const from=turn.progress,to=complete?1:0, started=performance.now();
- const duration=complete?330:230;
+ const duration=complete?570:280;
  function frame(now){
   const raw=Math.min(1,(now-started)/duration), eased=1-Math.pow(1-raw,3);
   draw(from+(to-from)*eased);
@@ -139,7 +140,13 @@ document.querySelector('#previous').onclick=()=>flip(-1);
 document.querySelector('#next').onclick=()=>flip(1);
 binding.addEventListener('pointerdown',event=>{
  if(turn||event.button!==0||event.target.closest('a,button'))return;
+ if(event.pointerType==='mouse'&&event.target===binding)return;
  drag={id:event.pointerId,x:event.clientX,y:event.clientY,at:performance.now()};
+ if(event.pointerType==='mouse'){
+  binding.classList.add('mouse-turn');
+  event.preventDefault();
+  binding.setPointerCapture(event.pointerId);
+ }
 });
 binding.addEventListener('pointermove',event=>{
  if(!drag||drag.id!==event.pointerId)return;
@@ -154,6 +161,7 @@ binding.addEventListener('pointerup',event=>{
  const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
  const quick=performance.now()-drag.at<430;
  drag=null;
+ binding.classList.remove('mouse-turn');
  if(turn){settle(turn.progress>.3||(quick&&Math.abs(dx)>55&&dx*turn.direction>0));return;}
  if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.6){flip(dx>0?1:-1);return;}
  if(Math.abs(dx)>8||Math.abs(dy)>8||getSelection()?.toString())return;
@@ -161,7 +169,7 @@ binding.addEventListener('pointerup',event=>{
  if(x<rect.width*.095)flip(1);
  else if(x>rect.width*.905)flip(-1);
 });
-binding.addEventListener('pointercancel',()=>{drag=null;if(turn)settle(false);});
+binding.addEventListener('pointercancel',()=>{drag=null;binding.classList.remove('mouse-turn');if(turn)settle(false);});
 narrow.addEventListener('change',()=>{
  if(reading.hidden)return;
  cancelAnimationFrame(raf);turn=null;drag=null;curl.hidden=true;curl.replaceChildren();go(index);
@@ -193,7 +201,7 @@ document.querySelector('#search-open').onclick=()=>showLookup(true);
 document.querySelector('#lookup-close').onclick=()=>lookup.close();
 lookup.addEventListener('click',event=>{if(event.target===lookup)lookup.close();});
 lookup.addEventListener('close',()=>focusBeforeDialog?.focus({preventScroll:true}));
-document.querySelector('#back-cover').onclick=()=>{lookup.close();reading.hidden=true;cover.hidden=false;history.replaceState(null,'',location.pathname);document.querySelector('#open').focus();};
+document.querySelector('#back-cover').onclick=()=>{lookup.close();reading.hidden=true;cover.hidden=false;document.body.classList.remove('book-open');history.replaceState(null,'',location.pathname);document.querySelector('#open').focus();};
 document.addEventListener('keydown',event=>{
  if(reading.hidden||lookup.open)return;
  if(event.key==='ArrowLeft')flip(1);
