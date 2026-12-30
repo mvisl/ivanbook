@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <filter id="wash" x="-20%" y="-20%" width="140%" height="140%">
+    
+    <feTurbulence type="fractalNoise" baseFrequency=".027" numOctaves="4" result="grain"/>
+    <feDisplacementMap in="SourceGraphic" in2="grain" scale="44" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="12"/>
+  </filter>
+  <path fill="white" filter="url(#wash)" d="M32 164 Q28 46 118 34 T254 55 Q325 80 376 40 Q458 63 440 149 Q506 237 451 320 Q485 397 377 429 Q323 499 235 451 Q126 480 77 416 Q17 393 55 310 Q76 264 32 164"/>
+</svg>

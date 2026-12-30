@@ -125,50 +125,6 @@ dialog.search-mode{left:auto;right:max(13px,calc((100vw - min(100vw,(100dvh - 8p
 .plate-leaf .illustrated img{height:auto;max-height:none;object-fit:contain;mask-image:radial-gradient(ellipse at center,#000 51%,#000e 67%,transparent 95%);-webkit-mask-image:radial-gradient(ellipse at center,#000 51%,#000e 67%,transparent 95%)}
 .extra-note{clear:both;margin-top:18px;color:#536452;font-size:.84rem}.extra-note summary{cursor:pointer;padding-block:5px}.extra-note p{font-size:.94em;color:#344136}
 
-/* Frontispiece and lettering share a single paper ground. */
-body:not(.book-open) main{padding:0;min-height:100dvh}
-.cover{
-  position:relative;isolation:isolate;overflow:hidden;
-  width:min(100%,155dvh);height:100dvh;container-type:size;
-  background:#faf8ee;color:#244532;
-  box-shadow:0 12px 42px #182d261f;
-  display:grid;align-items:center;
-}
-.cover img{
-  position:absolute;left:0;top:0;width:min(66cqw,97cqh);height:auto;
-  mask-image:linear-gradient(to right,black 84%,transparent 100%);
-  -webkit-mask-image:linear-gradient(to right,black 84%,transparent 100%);
-}
-.cover-type{position:relative;z-index:1;width:42%;text-align:center}
-.cover .kicker{color:#956138;font-size:min(2cqw,3cqh)}
-.cover .kicker:after{content:"✦";display:block;font-size:.8em;margin-top:.25em}
-.cover h1{font-size:min(10cqw,15cqh);line-height:1.16;font-weight:400;margin:.12em 0 .26em}
-.cover-type>p:not(.kicker){font-size:min(2.45cqw,4cqh)}
-.cover button{font-size:min(2.15cqw,3.8cqh);margin-top:1em;min-height:44px;padding:.28em 1.3em;background:#274b37;color:#fffaf0;border-radius:4em}
-.cover button:hover{background:#395f42}
-.cover button span{margin-inline-start:.45em}
-@media (max-aspect-ratio:6/5){
-  .cover{align-items:end}
-  .cover img{width:min(100cqw,60cqh);left:50%;transform:translateX(-50%);mask-image:none;-webkit-mask-image:none}
-  .cover-type{width:100%;height:calc(100% - min(102cqw,60cqh));display:flex;flex-direction:column;justify-content:center;align-items:center}
-  .cover h1 br{display:none}
-  .cover h1{font-size:min(16cqw,10cqh)}
-  .cover .kicker{font-size:min(4.5cqw,2.6cqh)}
-  .cover .kicker:after{display:none}
-  .cover-type>p:not(.kicker),.cover button{font-size:min(5.4cqw,3.2cqh)}
-  .cover button{margin-top:.72em}
-}
-@media (min-aspect-ratio:3/5) and (max-aspect-ratio:6/5){
-  .cover img{
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 13% 87%,transparent);
-    mask-image:linear-gradient(90deg,transparent,#000 13% 87%,transparent);
-  }
-}
-@media(max-height:450px) and (max-aspect-ratio:6/5){
-  .cover .kicker{display:none}
-  .cover button{margin-top:.2em}
-}
-
 /* The stationary boards surround the engine's actual hit area. */
 @media(min-width:681px) and (orientation:landscape){
   .reading{width:min(100%,149dvh)}
@@ -195,3 +151,28 @@ body:not(.book-open) main{padding:0;min-height:100dvh}
   .reading>header{top:2.2dvh}
   .reading>.folio{bottom:1.6dvh}
 }
+
+body:not(.book-open) main{padding:0;min-height:100dvh}
+.cover{width:min(100vw,calc(100dvh * 1095 / 1437))}
+.cover #open,.cover img{display:block;width:100%;padding:0}
+.cover #open{box-shadow:0 8px 28px #17211542}
+.cover img{height:auto}
+
+/* Reserve space for the copy and let the painting take the balance. */
+.sheets.stf__parent :is(.plate-leaf,.spot-leaf) .replica-content{
+  display:flex;flex-direction:column;justify-content:flex-start;overflow:auto;
+}
+:is(.plate-leaf,.spot-leaf) .replica-content>*{flex:none}
+:is(.plate-leaf,.spot-leaf) figure.illustrated{
+  flex:1 0 min(22dvh,42vw);container-type:size;
+  display:grid;place-items:center;grid-template:100% / 100%;
+  width:100%;margin:0;float:none;shape-outside:none;
+}
+:is(.plate-leaf,.spot-leaf) figure.illustrated img{
+  width:min(100cqw,100cqh);height:min(100cqw,100cqh);object-fit:contain;
+}
+.plate-leaf figure.illustrated img{
+  -webkit-mask:url(wash.svg) center/contain no-repeat;
+  mask:url(wash.svg) center/contain no-repeat;
+}
+.plate-leaf:nth-child(even) figure.illustrated{order:1}
