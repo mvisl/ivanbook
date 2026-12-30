@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>من عام لثلاثة · الطبعة المصوّرة</title>
-<link rel="stylesheet" href="edition.css?v=2">
+<link rel="stylesheet" href="edition.css?v=3">
 <main>
   <section class="cover" id="cover">
     <div class="cover-type">
@@ -18,7 +18,6 @@
   <section class="reading" id="reading" hidden aria-label="الكتاب">
     <header class="rail">
       <button id="search-open" class="round" type="button" aria-label="البحث"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15 15 5 5"/></svg></button>
-      <span>من عام لثلاثة</span>
       <button id="toc-open" class="round" type="button" aria-label="الفهرس"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 7h14M5 12h11M5 17h8"/></svg></button>
     </header>
     <div class="binding" id="binding"><div id="sheets" class="sheets"></div><span class="corner corner-next" aria-hidden="true"></span><span class="corner corner-prev" aria-hidden="true"></span></div>
@@ -29,11 +28,11 @@
     </footer>
     <dialog id="lookup">
       <div class="dialog-head"><h2 id="lookup-title">الفهرس</h2><button id="lookup-close" class="round" type="button" aria-label="سدّي">×</button></div>
-      <label id="search-label" hidden>قلّبي فالفصول <input type="search" id="query"></label>
+      <div id="search-label" class="search-pill" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15 15 5 5"/></svg><input aria-label="قلّبي فالفصول" placeholder="قلّبي فالفصول" type="search" id="query"></div>
       <ol id="matches"></ol>
       <button id="back-cover" type="button">رجعي للغلاف</button>
     </dialog>
   </section>
 </main>
-<script type="module" src="edition.js?v=2"></script>
+<script type="module" src="edition.js?v=3"></script>
 </html>
