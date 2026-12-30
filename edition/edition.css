@@ -32,7 +32,7 @@ dialog{width:min(90vw,480px);max-height:78dvh;overflow:auto;border:1px solid #a8
 .picture-leaf h2{margin-block:.12em .22em}
 .picture-leaf p{margin-block:0 .3em}
 
-@media(max-width:680px),(orientation:portrait){
+@media(max-width:680px),(orientation:portrait),(max-height:520px){
  .reading{width:min(100%,calc((100dvh - 8px) * .78))}
  .sheets{grid-template-columns:minmax(0,1fr)}
  .sheets:after{display:none}
@@ -60,12 +60,12 @@ dialog{background:#faf9f0;border-color:#a1ab9c;color:#273128}dialog::backdrop{ba
 .painted-leaf .illustrated{height:100dvh;inset-inline:calc(-1 * var(--inset))}
 .painted-leaf .illustrated img{height:100%;max-height:none;object-fit:contain;mask-image:linear-gradient(#000 76%,transparent 97%);-webkit-mask-image:linear-gradient(#000 76%,transparent 97%)}
 .painted-leaf .replica-content>.kicker{margin-top:clamp(220px,53dvh,600px)}
-@media(max-width:680px),(orientation:portrait){.painted-leaf .replica-content>.kicker{margin-top:min(54dvh,103vw)}}
-@media(min-width:681px) and (orientation:landscape){
+@media(max-width:680px),(orientation:portrait),(max-height:520px){.painted-leaf .replica-content>.kicker{margin-top:min(54dvh,103vw)}}
+@media(min-width:681px) and (orientation:landscape) and (min-height:521px){
  .binding:after{content:"";position:absolute;z-index:2;pointer-events:none;top:0;bottom:5px;left:calc(50% - 13px);width:26px;background:linear-gradient(90deg,transparent,#29392a17 44%,#29392a31 50%,#fffdf1a6 53%,transparent)}
  .painted-leaf .replica-content>.kicker{margin-top:clamp(220px,57dvh,630px)}
 }
-@media(max-width:680px),(orientation:portrait){
+@media(max-width:680px),(orientation:portrait),(max-height:520px){
  .painted-leaf .replica-content{justify-content:flex-start}
  .painted-leaf .replica-content>.kicker{margin-top:min(52dvh,96vw)}
 }
@@ -98,7 +98,7 @@ dialog.search-mode{left:auto;right:max(13px,calc((100vw - min(100vw,(100dvh - 8p
 .search-mode .search-pill{animation:search-pill-in .26s cubic-bezier(.2,.75,.32,1) both}
 .search-mode .dialog-head{animation:contents-in .22s .07s both}
 .search-mode li{animation:contents-in .18s ease-out}
-@media(max-width:680px),(orientation:portrait){dialog.search-mode{right:max(13px,calc((100vw - min(100vw,(100dvh - 8px) * .78)) / 2 + 6px))}}
+@media(max-width:680px),(orientation:portrait),(max-height:520px){dialog.search-mode{right:max(13px,calc((100vw - min(100vw,(100dvh - 8px) * .78)) / 2 + 6px))}}
 @media(prefers-reduced-motion:reduce){.search-mode .search-pill,.search-mode .dialog-head,.search-mode li{animation:none}}
 /* The contents and lens sit on the book, with no outline around either circle. */
 .reading .round,.reading dialog .round{border:0;outline-offset:2px;background:#ecf0e7e8;color:#34443a;box-shadow:none}
@@ -113,7 +113,7 @@ dialog.search-mode{left:auto;right:max(13px,calc((100vw - min(100vw,(100dvh - 8p
 .sheets.stf__parent .leaf{opacity:1!important;background:#f9f8ef!important}
 .spot-leaf .illustrated{width:48%;margin-bottom:18px}
 .spot-leaf p{margin-block:.62em}
-@media(min-width:681px) and (orientation:landscape){
+@media(min-width:681px) and (orientation:landscape) and (min-height:521px){
  #lookup-veil.search-veil{position:absolute;inset:0 0 0 50%}
  #lookup.search-mode{width:calc(50% - 10px)}
 }
@@ -126,7 +126,7 @@ dialog.search-mode{left:auto;right:max(13px,calc((100vw - min(100vw,(100dvh - 8p
 .extra-note{clear:both;margin-top:18px;color:#536452;font-size:.84rem}.extra-note summary{cursor:pointer;padding-block:5px}.extra-note p{font-size:.94em;color:#344136}
 
 /* The stationary boards surround the engine's actual hit area. */
-@media(min-width:681px) and (orientation:landscape){
+@media(min-width:681px) and (orientation:landscape) and (min-height:521px){
   .reading{width:min(100%,149dvh)}
   .binding{
     padding:0 2.55% 9px;background:transparent url(binding.svg) center/100% 100% no-repeat;
@@ -169,7 +169,7 @@ dialog.search-mode{left:auto;right:max(13px,calc((100vw - min(100vw,(100dvh - 8p
   -webkit-mask:url(wash.svg) center/contain no-repeat;
   mask:url(wash.svg) center/contain no-repeat;
 }
-.plate-leaf:nth-child(even) figure.illustrated{order:1}
+.plate-leaf.art-below figure.illustrated{order:1}
 .replica-content p[role=button]{cursor:pointer}
 .tip,.interest{display:flex;align-items:center;gap:8px;margin-block:12px;color:#315638;font-size:clamp(16px,2.2vh,21px);line-height:1.55}
 .tip button,.interest button{min-height:44px;border-radius:30px;background:#34543b;color:#fff9ec;padding:0 .85em}
@@ -187,7 +187,7 @@ dialog.search-mode{left:auto;right:max(13px,calc((100vw - min(100vw,(100dvh - 8p
 }
 .folio-left>.page-num{left:7%}
 .folio-right>.page-num{right:7%}
-@media(max-width:680px),(orientation:portrait){
+@media(max-width:680px),(orientation:portrait),(max-height:520px){
   .leaf>.page-num{left:6%;right:auto;bottom:max(14px,env(safe-area-inset-bottom))}
 }
 .replica-content p[role=button]{
@@ -212,7 +212,7 @@ dialog.search-mode{left:auto;right:max(13px,calc((100vw - min(100vw,(100dvh - 8p
 .folio #count{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .reading>.folio button{display:grid;place-items:center;line-height:1}
 .binding.turning~.folio{visibility:hidden}
-@media(max-width:680px),(orientation:portrait){
+@media(max-width:680px),(orientation:portrait),(max-height:520px){
  .reading>.folio{inset-inline:22%;bottom:max(2px,calc(env(safe-area-inset-bottom) - 12px))}
  .leaf>.page-num{left:auto;right:6%}
 }
@@ -225,12 +225,12 @@ dialog.search-mode{left:auto;right:max(13px,calc((100vw - min(100vw,(100dvh - 8p
 .votes [aria-pressed=true] svg{fill:currentColor;color:#315239}
 .votes+.extra-note{margin-top:0}
 .votes+.extra-note summary{padding:0 0 0 90px;line-height:44px;min-height:44px}
-@media(min-width:681px) and (orientation:landscape){
+@media(min-width:681px) and (orientation:landscape) and (min-height:521px){
  .reading>.folio{inset-inline:calc(9% + 14px);bottom:calc(2.6% - 10px)}
 }
 .end-art{position:absolute;inset:0;width:100%;height:100%;background:url(endpapers.jpg) 92.8% 52% / 219% 108% no-repeat}
 .left .end-art{background-position:7.5% 52%}
-@media(max-width:680px),(orientation:portrait){
+@media(max-width:680px),(orientation:portrait),(max-height:520px){
  .end-art{background-size:219% auto;background-position:92.8% 50%;height:min(100%,134vw);margin:auto}
  .left .end-art{background-position:7.5% 50%}
 }
@@ -306,7 +306,7 @@ html[dir=ltr] .turn-cue{transform-origin:bottom right;scale:-1 1;transform-origi
  0%,15%,100%{transform:scale(0);opacity:0}
  47%,65%{transform:scale(1);opacity:1}
 }
-@media(max-width:680px),(orientation:portrait){
+@media(max-width:680px),(orientation:portrait),(max-height:520px){
  .turn-cue{bottom:5px;inset-inline-end:1px}
 }
 @media(prefers-reduced-motion:reduce){.turn-cue{display:none}}
@@ -348,3 +348,60 @@ html[dir=ltr] .turn-cue{transform-origin:bottom right;scale:-1 1;transform-origi
 #lookup-veil:not(.search-veil){backdrop-filter:none;-webkit-backdrop-filter:none}
 #lookup:not(.search-mode) #lookup-close:focus-visible{outline:none;color:#ffda88}
 html:has(#lookup[open]:not(.search-mode)){overflow:hidden;overscroll-behavior:none}
+
+/* Reserve the real navigation band on every leaf. */
+.sheets.stf__parent .leaf:not(.endpaper){
+ padding-block:max(65px,8dvh) max(57px,6.8dvh);
+}
+.sheets.stf__parent .leaf .replica-content{
+ display:flex;flex-direction:column;justify-content:flex-start;
+ overflow:visible;height:100%;min-height:0;
+}
+.leaf .replica-content>*{flex:none}
+.leaf .replica-content>figure.illustrated{flex:1 0 min(21dvh,40vw)}
+.leaf .replica-content>figure.illustrated img{object-fit:contain}
+.leaf .replica-content>.kicker{margin-top:0}
+.leaf .replica-content>p{margin-block:.26em}
+.painted-leaf .replica-content>figure.illustrated{
+ position:relative;inset:auto;min-height:0;height:auto;
+ margin:calc(-1 * max(65px,8dvh)) calc(-1 * var(--inset)) 6px;
+ overflow:hidden;flex-basis:40dvh;
+}
+.painted-leaf .replica-content>figure.illustrated img{
+ position:absolute;inset:0;width:100%;height:145%;object-position:center top;
+}
+.leaf.compact h2{font-size:29px}
+.leaf.compact p,.leaf.compact blockquote{font-size:19px;line-height:1.45}
+.leaf.compact .ornament{display:none}
+@media(max-height:720px),(max-width:360px){
+ .leaf h2{font-size:clamp(30px,5.5dvh,38px)}
+ .leaf .replica-content>p,.leaf blockquote{font-size:20px;line-height:1.5}
+ .leaf .ornament{margin:9px 0}
+ .leaf blockquote{margin-block:9px}
+}
+@media(max-height:520px){
+ .book-open .reading{width:100%}
+ .sheets.stf__parent .leaf:not(.endpaper){padding:52px 7% 48px}
+ .leaf .replica-content>.kicker{font-size:15px;line-height:1.15}
+ .leaf .replica-content h2{font-size:28px;margin:3px 0}
+ .leaf .replica-content>p,.leaf .replica-content blockquote{font-size:19px;line-height:1.42}
+ .leaf .replica-content .ornament{display:none}
+ .leaf .replica-content>figure.illustrated{flex-basis:24dvh}
+ .painted-leaf .replica-content>figure.illustrated{margin:0}
+}
+
+/* Only the engine's active leaves may show their printed numbers. */
+.leaf>.page-num{visibility:inherit}
+.scene{
+ display:block;width:min(100cqw,100cqh);aspect-ratio:1;background-size:300% 200%;
+ -webkit-mask:url(wash.svg) center/contain no-repeat;
+ mask:url(wash.svg) center/contain no-repeat;
+}
+@media(min-width:1000px) and (min-height:650px) and (orientation:landscape){
+ .sheets.stf__parent .leaf.marginal .replica-content{display:flow-root}
+ .leaf.marginal figure.illustrated{
+  width:52%;height:auto;aspect-ratio:1;margin:0 0 10px 16px;
+  float:inline-end;shape-outside:ellipse(48% 48%);shape-margin:10px;
+ }
+ .leaf.marginal .votes{clear:both}
+}

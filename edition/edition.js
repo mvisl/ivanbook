@@ -9,7 +9,7 @@ const veil=document.querySelector('#lookup-veil');
 const binding=document.querySelector('#binding');
 const query=document.querySelector('#query');
 const matches=document.querySelector('#matches');
-const single=matchMedia('(max-width:680px), (orientation: portrait)');
+const single=matchMedia('(max-width:680px), (orientation: portrait), (max-height:520px)');
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 const specimens=[
  {chapter:'البداية',title:'الأمان والعلاقة',label:'الفصل الأول',text:['إلا شاور ولا عطاك شي حاجة، جاوبيه بنظرة وكلمة واستناي الرد ديالو. تبعي الحاجة اللي شدات انتباهو، حتى إلا كانت غير معلقة.','خصصي وقت قصير كل نهار للعب اللي هو كيختار. خليه يقود اللعب، ووصفي شنو كيدير بلا ما تصححي كل حركة.'],quote:'تبعي الحاجة اللي شدات انتباهو.'},
@@ -17,9 +17,19 @@ const specimens=[
  {chapter:'كيفاش نهضرو',title:'كلام كيبدا من نظرة',label:'اللغة',text:['فوقت اللباس ولا المشي، سمي الحاجة اللي هو كيشوف وديري وقفة. استعملي كلمات بسيطة بلا ما تحولي كل لحظة لسؤال.','كل واحد فالدار يقدر يهضر باللغة اللي مرتاح فيها. إلا خلط كلمات من لغات مختلفة، جاوبيه على المعنى وعطيه مثال طبيعي.']},
  {chapter:'كيفاش نهضرو',title:'كتاب بين جوج',label:'لقطة من النهار',image:'reading-page.jpg',painted:true,alt:'الأم والطفل كيتفرجو فكتاب',caption:'إلا شدّاتو صورة، بقاو فيها شوية.',text:['ما ضروريش تقراي كل صفحة. إلا وقف عند صورة ديال قط، علقي على القط وخليه يقلب الصفحة فوقتما بغا.']},
  {chapter:'روتين النهار',title:'ترتيب واضح ومرن',label:'النهار',text:['ثبّتي وقت الفياق والوجبات والنوم نسبيا. بيناتهم خلي اللعب والحركة والراحة على حساب نهار الطفل.','مثال: فطور، خرجة، غدا، قيلولة حسب الحاجة، لعب، عشا، سنان وقصة. إلا تبدل شي وقت، حافظي على الترتيب اللي كيعرف.']},
- {chapter:'روتين النهار',title:'مرة أخيرة',label:'من اللعب للدار',image:'last-slide.png',spot:true,alt:'الأم كتوري ولدها مرة أخيرة فالزحليقة',caption:'اتفقي معاه على آخر دورة قبل ما تمشيو.',text:['قبل ما تسالي الخرجة، قرّبي ليه وقولي «مرة أخيرة فالزحليقة، ومن بعد نمشيو». منين يسالي، تبعي اللي قلتي وعطيه دور صغير، بحال يهز القبعة ديالو.','إلا طلب دورة أخرى، قولي «باقي باغي تلعب، فهمتك. دابا غادي نمشيو». عطيه اختيار فطريقة الخروج: يمشي حداك ولا يشد يدك.','إلا بكى، نقصي الهضرة وبقاي قريبة. ما خاصوش يرضى باش تمشيو. ملي تهدأ اللحظة، قولي ليه شنو غادي تديرو من بعد: «دابا نمشيو للدار ونشربو الما».']}
+ {chapter:'روتين النهار',title:'مرة أخيرة',label:'من اللعب للدار',image:'last-slide.png',continuation:'transition.jpg',spot:true,alt:'الأم كتوري ولدها مرة أخيرة فالزحليقة',caption:'اتفقي معاه على آخر دورة قبل ما تمشيو.',text:['قبل ما تسالي الخرجة، قرّبي ليه وقولي «مرة أخيرة فالزحليقة، ومن بعد نمشيو». منين يسالي، تبعي اللي قلتي وعطيه دور صغير، بحال يهز القبعة ديالو.','إلا طلب دورة أخرى، قولي «باقي باغي تلعب، فهمتك. دابا غادي نمشيو». عطيه اختيار فطريقة الخروج: يمشي حداك ولا يشد يدك.','إلا بكى، نقصي الهضرة وبقاي قريبة. ما خاصوش يرضى باش تمشيو. ملي تهدأ اللحظة، قولي ليه شنو غادي تديرو من بعد: «دابا نمشيو للدار ونشربو الما».']}
 ];
 specimens[0].extra='مثلاً، إلا شاور إيفان للطير، قولي «شفتي الطير؟» وتسناي شوية. إلا حرّك يديه، حرّكي يديك حتى نتي وقولي «طار!» وخليه هو يختار واش يكمل اللعبة.';
+// Artwork belongs to a chapter, independent of its translated text and printed page.
+const scenes={
+ c2:['movement.jpg',0,1,'خطوات فالجردة مع ماما'],
+ c4:['helping.jpg',0,0,'إيفان كيجمع اللعب مع بابا'],
+ c11:['daily-scenes.jpg',2,1,'إيفان وبابا كيلعبو بالكرة'],
+ c12:['daily-scenes.jpg',2,0,'لعبة السلة مع بابا'],
+ c16:['daily-scenes.jpg',0,0,'إيفان كيختار شنو يلبس'],
+ c17:['daily-scenes.jpg',1,0,'الوداع فباب الحضانة'],
+ c18:['daily-scenes.jpg',0,1,'وقت تفريش السنان']
+};
 const pages=[];
 const chapterStarts=[];
 for(const [i,chapter] of chapters.entries()){
@@ -27,7 +37,14 @@ for(const [i,chapter] of chapters.entries()){
  if(i===0){pages.push(specimens[0],specimens[1]);}
  else if(i===5){pages.push(specimens[2],specimens[3]);}
  else if(i===6){pages.push(specimens[4],specimens[5]);}
- else pages.push(chapter);
+ else{
+  const scene=scenes['c'+(i+1)];
+  if(!scene)pages.push(chapter);
+  else{
+   const [image,x,y,alt]=scene;
+   pages.push({...chapter,image,alt,plate:true,cell:image==='helping.jpg'?null:[x,y]});
+  }
+ }
 }
 pages.push({chapter:'المصادر',title:'المصادر',label:'المراجع',text:[],sources:[
  ['CDC · علامات النمو حسب العمر','https://www.cdc.gov/act-early/milestones/index.html'],
@@ -54,10 +71,10 @@ function scheduleTour(at){
 }
 function readPref(key){try{return localStorage.getItem(key)}catch{return null}}
 function savePref(key,value){try{localStorage.setItem(key,value)}catch{}}
-function attachInterest(content,note,at){
+function attachInterest(content,note,at,test){
  const paragraph=content.querySelector('p');
  if(!paragraph)return;
- const key='ivanbook.interest.'+at;
+ const key='ivanbook.interest.'+content.closest('article').dataset.source;
  const tools=document.createElement('div');
  tools.className='interest';tools.hidden=true;
  tools.innerHTML='<button type="button">＋ بغيت نعرف أكثر</button>';
@@ -85,11 +102,14 @@ function attachInterest(content,note,at){
  hint.innerHTML='<span>شدّك هاد الموضوع؟ ضغطي على الفقرة، ومن بعد على ＋ باش تعرفي أكثر.</span><button type="button" aria-label="سدّي">×</button>';
  const skips=Number(readPref(tourKey)||0);
  hint.hidden=true;
- lessons.set(at,()=>{
+ if(!test)lessons.set(at,()=>{
   if(tourShown||!tools.hidden||Number(readPref(tourKey))>=3||!paragraph.getClientRects().length)return;
-  tourShown=true;
   hint.hidden=false;
   paragraph.classList.add('lesson');
+  if(content.scrollHeight>content.clientHeight+1){
+   hint.hidden=true;paragraph.classList.remove('lesson');return;
+  }
+  tourShown=true;
  });
  paragraph.onpointerenter=e=>{if(e.pointerType==='mouse')scheduleTour(at)};
  paragraph.after(hint,tools);
@@ -105,19 +125,142 @@ function attachInterest(content,note,at){
   paragraph.setAttribute('aria-expanded',!tools.hidden);
   if(!tools.hidden){hint.hidden=true;tourShown=true}
   paragraph.classList.toggle('lesson',!tools.hidden);
+  if(!tools.hidden&&content.scrollHeight>content.clientHeight+1){
+   tools.hidden=true;
+   paragraph.classList.remove('lesson');
+   paragraph.setAttribute('aria-expanded','false');
+   dismiss(3);revealNote(at,true);
+  }
  }
  paragraph.onclick=()=>{if(!getSelection()?.toString())toggle()};
  paragraph.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}};
  plus.onclick=()=>{
   dismiss(3);toggle();note.open=true;
-  note.scrollIntoView({block:'nearest',behavior:calm.matches?'instant':'smooth'});
+  revealNote(at,true);
  };
  note.addEventListener('toggle',()=>{if(note.open)dismiss(3)});
 }
-function leaf(at){
- const data=pages[at], page=document.createElement('article');
+// Source positions remain stable when paper sizes and printed folios change.
+const originals=pages.map((p,id)=>({...p,id,offset:0}));
+const starts=new Set(chapterStarts);
+const expanded=new Set();
+try{
+ for(const id of JSON.parse(readPref('ivanbook.expanded')||'[]'))if(originals[id]?.extra)expanded.add(id);
+}catch{}
+let layoutKey='',layingOut=false,readingAnchor=null;
+const positionOf=p=>({id:p.id,offset:p.offset});
+function locate(pos){
+ const at=pages.findLastIndex(p=>p.id===pos.id&&p.offset<=pos.offset);
+ return Math.max(0,at);
+}
+function paginate(size){
+ const stage=document.createElement('div');
+ stage.className='sheets stf__parent measure';
+ stage.style.cssText='position:fixed;visibility:hidden;pointer-events:none;top:0;left:0;width:'+size.width+'px;height:'+size.height+'px';
+ stage.inert=true;
+ document.body.append(stage);
+ const result=[];
+ function fits(data){
+  const test=leaf(result.length,data,true);
+  stage.replaceChildren(test);
+  const box=test.querySelector('.replica-content');
+  return box.scrollHeight<=box.clientHeight+1;
+ }
+ try{
+  for(const source of originals){
+   if(source.endpaper){
+    if(!single.matches&&source.id===originals.length-2&&result.length%2){
+     const last=result.at(-1);
+     if(last.sources?.length>1){
+      const mid=Math.ceil(last.sources.length/2),rest=last.sources.slice(mid);
+      result[result.length-1]={...last,sources:last.sources.slice(0,mid)};
+      result.push({...last,offset:last.offset+mid,sources:rest});
+     }
+    }
+    result.push(source);continue
+   }
+   const units=source.sources||source.text;
+   const field=source.sources?'sources':'text';
+   const count=units.length;
+   let offset=0;
+   while(offset<count){
+    let base=offset?{...source,offset,image:null,painted:false,spot:false,plate:false,label:'تتمة · '+source.label}:source;
+    const part=end=>({...base,[field]:units.slice(offset,end),quote:end===count?source.quote:null,extra:end===count?source.extra:null});
+    let candidate=part(count);
+    if(fits(candidate)){
+     if(offset&&source.continuation){
+      const vignette={...candidate,image:source.continuation,plate:true};
+      if(fits(vignette))candidate=vignette;
+     }
+     result.push(candidate);break;
+    }
+    if(candidate.extra&&expanded.has(source.id)&&fits({...candidate,collapsed:true})){
+     result.push({...candidate,collapsed:true,hasNextNote:true});
+     result.push({id:source.id,offset:count,title:source.title,label:'المزيد',chapter:source.chapter,text:[source.extra],supplement:true});
+     break;
+    }
+    let end=count-1;
+    while(end>offset&&!fits(part(end)))end--;
+    if(end===offset){
+     // A short viewport may only have space for a plate and its heading.
+     if(base.image){
+      result.push({...part(offset),artOnly:true});
+      const rest={...candidate,image:null,painted:false,plate:false,spot:false,label:'تتمة · '+base.label};
+      base=rest;
+      if(fits(rest)){result.push(rest);break}
+      candidate=rest;
+     }
+     const compact={...candidate,compact:true};
+     if(fits(compact)){result.push(compact);break}
+     const first={...compact,[field]:units.slice(offset,offset+1)};
+     if(offset+1<count){first.extra=null;first.quote=null}
+     if(first.extra&&expanded.has(source.id)&&!fits(first)){
+      result.push({...first,collapsed:true,hasNextNote:true});
+      result.push({id:source.id,offset:count,title:source.title,label:'المزيد',chapter:source.chapter,text:[source.extra],supplement:true});
+     }else result.push(first);
+     offset++;
+    }else{
+     result.push(part(end));
+     offset=end;
+    }
+   }
+  }
+ }finally{stage.remove()}
+ pages.splice(0,pages.length,...result);
+ chapterStarts.splice(0,chapterStarts.length,...pages.flatMap((p,i)=>starts.has(p.id)&&pages[i-1]?.id!==p.id?[i]:[]));
+ lessons.clear();
+}
+function reflow(pos=readingAnchor||positionOf(pages[index]),force=false){
+ if(!engine||reading.hidden||layingOut)return;
+ const size=leafDimensions(),key=[size.width,size.height,single.matches].join('/');
+ if(!force&&layoutKey===key)return;
+ layingOut=true;
+ try{
+  engine.cancelTurn();
+  engine.updateSettings(size);
+  paginate(size);
+  engine.updateFromHtml(pages.map((_,n)=>leaf(n)));
+  layoutKey=key;
+ }finally{layingOut=false}
+ go(locate(pos));
+ readingAnchor=pos;savePref(placeKey+'.anchor',JSON.stringify(pos));
+ if(lookup.open)renderLookup(lookup.classList.contains('search-mode'));
+}
+function revealNote(at,show){
+ const p=pages[at];
+ if(show)expanded.add(p.id);else expanded.delete(p.id);
+ savePref('ivanbook.expanded',JSON.stringify([...expanded]));
+ reflow({id:p.id,offset:show?originals[p.id].text.length:p.offset},true);
+}
+function leaf(at,data=pages[at],test=false){
+ const page=document.createElement('article');
  page.className='leaf'+(data.image?' picture-leaf':'')+(data.painted?' painted-leaf':'')+(data.spot?' spot-leaf':'')+(data.plate?' plate-leaf':'');
  page.dataset.page=at;
+ page.dataset.source=data.id;
+ page.dataset.offset=data.offset;
+ if(data.supplement)page.classList.add('supplement');
+ if(data.id%2)page.classList.add('art-below');
+ if(data.compact)page.classList.add('compact');
  if(data.endpaper){
   page.classList.add('endpaper',data.endpaper);
   const close=document.createElement('button');
@@ -129,6 +272,7 @@ function leaf(at){
  }
  const content=document.createElement('div');
  content.className='replica-content';
+ page.append(content);
  const add=(tag,value,cls)=>{
   const element=document.createElement(tag);
   if(cls)element.className=cls;
@@ -140,8 +284,15 @@ function leaf(at){
  if(data.image){
   const figure=document.createElement('figure');
   figure.className='illustrated';
-  const img=new Image();
-  img.src=new URL(data.image,import.meta.url);img.alt=data.alt;
+  const img=data.cell?document.createElement('span'):new Image();
+  const url=new URL(data.image,import.meta.url);
+  if(data.cell){
+   img.className='scene';
+   img.setAttribute('role','img');img.setAttribute('aria-label',data.alt);
+   img.style.backgroundImage='url("'+url.href+'")';
+   img.style.backgroundPosition=(data.cell[0]*50)+'% '+(data.cell[1]*100)+'%';
+  }else{img.src=url;img.alt=data.alt}
+  if(data.plate&&data.id%3===0)page.classList.add('marginal');
   const caption=document.createElement('figcaption');caption.textContent=data.caption;
   figure.append(img,caption);
   if(data.spot||data.plate)content.append(figure);else content.prepend(figure);
@@ -155,7 +306,9 @@ function leaf(at){
   summary.textContent='بغيت نعرف أكثر';
   const text=document.createElement('p');text.textContent=data.extra;
   note.append(summary,text);content.append(note);
-  attachInterest(content,note,at);
+  attachInterest(content,note,at,test);
+  if(expanded.has(data.id)&&!data.collapsed)note.open=true;
+  if(!test)summary.onclick=e=>{e.preventDefault();savePref(tourKey,3);revealNote(at,!note.open)};
  }
  if(data.sources)for(const [label,href] of data.sources){
   const line=document.createElement('p'),link=document.createElement('a');
@@ -177,7 +330,7 @@ function update(){
 const placeKey='ivanbook.place';
 function resumePage(){
  const n=Number(readPref(placeKey));
- return Number.isInteger(n)&&n>0&&n<pages.length-2?n:0;
+ return Number.isInteger(n)&&n>0&&n<200?n:0;
 }
 function labelCover(){
  const n=resumePage();
@@ -190,7 +343,10 @@ if(!rtl){
  document.querySelector('.begin-arrow').textContent='→';
 }
 cover.addEventListener('touchmove',event=>{if(event.touches.length===1)event.preventDefault()},{passive:false});
-function route(at){savePref(placeKey,at);history.replaceState(null,'',`#p${at+1}`);}
+function route(at){
+ if(layingOut||!pages[at])return;
+ readingAnchor=positionOf(pages[at]);
+ savePref(placeKey,at);savePref(placeKey+'.anchor',JSON.stringify(readingAnchor));history.replaceState(null,'',`#p${at+1}`);}
 function go(at){
  engine.turnToPage(at);
  index=engine.getCurrentPageIndex();
@@ -201,16 +357,25 @@ function leafDimensions(){
  const width=Math.max(1,Math.floor(sheets.clientWidth/(single.matches?1:2)));
  return {width,height:Math.max(1,sheets.clientHeight),minWidth:single.matches?Math.max(120,Math.floor(width*.55)):220};
 }
-function open(at){
+function open(at,resuming=false){
  cover.hidden=true;reading.hidden=false;document.body.classList.add('book-open');
- if(engine){engine.update();go(at);return;}
+ let pos;
+ if(resuming&&at>0)try{pos=JSON.parse(readPref(placeKey+'.anchor'))}catch{}
+ if(engine){engine.update();reflow();go(pos?locate(pos):Math.min(at,pages.length-1));return}
+ const size=leafDimensions();
+ paginate(size);
+ layoutKey=[size.width,size.height,single.matches].join('/');
+ at=pos?locate(pos):Math.min(at,pages.length-1);
  engine=new PageFlip(sheets,{
   ...leafDimensions(),sizing:'responsive',maxWidth:900,minHeight:280,maxHeight:1600,
   autoSize:false,usePortrait:true,readingDirection:rtl?'rtl':'ltr',initialPage:at,drawShadow:true,
   maxShadowOpacity:.36,flippingTime:540,allowTouchScroll:false,flipOnClick:'corners',
   foldCornerOnHover:true,respectReducedMotion:true,pageBackground:'#f9f8ef'
  });
- engine.on('flip',()=>{index=engine.getCurrentPageIndex();route(index);update();});
+ engine.on('flip',()=>{
+  const dim=leafDimensions();
+  if(layingOut||layoutKey!==[dim.width,dim.height,single.matches].join('/'))return;
+  index=engine.getCurrentPageIndex();route(index);update();});
  engine.on('changeState',()=>binding.classList.toggle('turning',engine.getState()!=='read'));
  engine.on('changeOrientation',()=>requestAnimationFrame(update));
  engine.loadFromHTML(pages.map((_,n)=>leaf(n)));
@@ -242,7 +407,7 @@ function showCorner(){
  hint.addEventListener('animationend',clear,{once:true});
  setTimeout(clear,1550);
 }
-document.querySelector('#open').onclick=()=>{open(resumePage());showCorner()};
+document.querySelector('#open').onclick=()=>{open(resumePage(),true);showCorner()};
 document.querySelector('#previous').onclick=()=>flip(-1);
 document.querySelector('#next').onclick=()=>flip(1);
 function normalized(value){
@@ -261,7 +426,7 @@ function excerpt(node,raw,term){
 }
 function renderLookup(filter){
  const term=normalized(query.value);
- const entries=filter?(term?pages.map((_,i)=>i).filter(i=>[pages[i].chapter,pages[i].title,...pages[i].text,pages[i].extra||''].some(x=>normalized(x).includes(term))):[]):chapterStarts;
+ const entries=filter?(term?pages.map((_,i)=>i).filter(i=>[pages[i].chapter,pages[i].title,...pages[i].text,pages[i].hasNextNote?'':pages[i].extra||''].some(x=>normalized(x).includes(term))):[]):chapterStarts;
  matches.replaceChildren();
  for(const at of entries){
   const row=document.createElement('li'),button=document.createElement('button');
@@ -277,7 +442,11 @@ function renderLookup(filter){
    button.append(detail);
   }
   if(!filter&&pages[index].chapter===pages[at].chapter)button.setAttribute('aria-current','page');
-  button.onclick=()=>{lookup.close();go(at);};
+  button.onclick=()=>{
+   lookup.close();
+   if(filter&&term&&normalized(pages[at].extra||'').includes(term))revealNote(at,true);
+   else go(at);
+  };
   row.append(button);matches.append(row);
  }
  if(term&&!entries.length){const row=document.createElement('li');row.className='no-match';row.textContent='ما لقيناش نتيجة.';matches.append(row);}
@@ -319,15 +488,14 @@ document.addEventListener('keydown',event=>{
  if(event.key==='ArrowLeft')flip(rtl?1:-1);
  if(event.key==='ArrowRight')flip(rtl?-1:1);
 });
-single.addEventListener('change',()=>{
- if(!engine||reading.hidden)return;
- engine.updateSettings(leafDimensions());
-});
 let resizeFrame=0;
-window.addEventListener('resize',()=>{
+function resizeBook(){
  cancelAnimationFrame(resizeFrame);
- resizeFrame=requestAnimationFrame(()=>{if(engine&&!reading.hidden)engine.updateSettings(leafDimensions());});
-});
+ resizeFrame=requestAnimationFrame(()=>reflow());
+}
+single.addEventListener('change',resizeBook);
+window.addEventListener('resize',resizeBook);
+new ResizeObserver(resizeBook).observe(sheets);
 let releaseGesture=null;
 window.addEventListener('pointerdown',event=>{
  if(!engine||event.button!==0||!sheets.contains(event.target))return;
@@ -366,7 +534,15 @@ window.addEventListener('pointerup',event=>{
 },{capture:true});
 function followPageLink(){
  const start=/^#p(\d+)$/.exec(location.hash);
- if(start&&Number(start[1])>=1&&Number(start[1])<=pages.length)open(Number(start[1])-1);
+ if(start&&Number(start[1])>=1&&Number(start[1])<200)open(Number(start[1])-1);
 }
 window.addEventListener('hashchange',followPageLink);
-followPageLink();
+const fontReady=document.fonts.load('22px Amiri').catch(()=>{});
+const artReady=Promise.allSettled([...new Set(originals.flatMap(p=>[p.image,p.continuation]).filter(Boolean))].map(path=>{
+ const image=new Image();image.src=new URL(path,import.meta.url);return image.decode();
+}));
+fontReady.then(()=>{
+ if(engine)reflow(undefined,true);
+ else followPageLink();
+});
+artReady.then(()=>{if(engine)reflow(undefined,true)});
