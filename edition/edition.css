@@ -100,3 +100,27 @@ dialog.search-mode{left:auto;right:max(13px,calc((100vw - min(100vw,(100dvh - 8p
 .search-mode li{animation:contents-in .18s ease-out}
 @media(max-width:680px),(orientation:portrait){dialog.search-mode{right:max(13px,calc((100vw - min(100vw,(100dvh - 8px) * .78)) / 2 + 6px))}}
 @media(prefers-reduced-motion:reduce){.search-mode .search-pill,.search-mode .dialog-head,.search-mode li{animation:none}}
+/* The contents and lens sit on the book, with no outline around either circle. */
+.reading .round,.reading dialog .round{border:0;outline-offset:2px;background:#ecf0e7e8;color:#34443a;box-shadow:none}
+.reading .round:hover{background:#dfe7db}
+#lookup-veil{position:fixed;inset:0;z-index:7;background:#eef0e74d;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:contents-in .18s ease-out}
+#lookup{z-index:8;position:absolute;inset:52px auto auto 8px;margin:0;width:min(calc(100% - 16px),410px);border:0;background:#f9faf2e8;box-shadow:0 10px 30px #24332524;border-radius:15px}
+#lookup.search-mode{inset:5px 5px auto auto;width:calc(100% - 10px);padding:0;background:transparent;box-shadow:none;border-radius:0}
+#lookup .dialog-head h2{font-size:1.23rem;font-weight:400}
+#lookup:not(.search-mode) li button{min-height:44px}
+#lookup:not(.search-mode) [aria-current=page]{text-decoration:none;font-weight:bold;color:#38503b}
+.binding.turning:after{visibility:hidden}
+.sheets.stf__parent .leaf{opacity:1!important;background:#f9f8ef!important}
+.spot-leaf .illustrated{width:48%;margin-bottom:18px}
+.spot-leaf p{margin-block:.62em}
+@media(min-width:681px) and (orientation:landscape){
+ #lookup-veil.search-veil{position:absolute;inset:0 0 0 50%}
+ #lookup.search-mode{width:calc(50% - 10px)}
+}
+@media(prefers-reduced-motion:reduce){#lookup-veil{animation:none}}
+/* Alternate plates, text with marginal art, and unillustrated text pages. */
+.plate-leaf .replica-content{display:block;min-height:0;overflow:visible}
+.plate-leaf .replica-content>.kicker{margin-top:0}
+.plate-leaf .illustrated{position:static;z-index:auto;float:left;width:46%;height:auto;margin:5px 0 12px 13px}
+.plate-leaf .illustrated img{height:auto;max-height:none;object-fit:contain;mask-image:radial-gradient(ellipse at center,#000 51%,#000e 67%,transparent 95%);-webkit-mask-image:radial-gradient(ellipse at center,#000 51%,#000e 67%,transparent 95%)}
+.extra-note{clear:both;margin-top:18px;color:#536452;font-size:.84rem}.extra-note summary{cursor:pointer;padding-block:5px}.extra-note p{font-size:.94em;color:#344136}

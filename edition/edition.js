@@ -1,26 +1,47 @@
+import {chapters} from './chapters.js';
 import {PageFlip} from './vendor/flipbook.js';
 const cover=document.querySelector('#cover');
 const reading=document.querySelector('#reading');
 const sheets=document.querySelector('#sheets');
 const lookup=document.querySelector('#lookup');
+const veil=document.querySelector('#lookup-veil');
+const binding=document.querySelector('#binding');
 const query=document.querySelector('#query');
 const matches=document.querySelector('#matches');
 const single=matchMedia('(max-width:680px), (orientation: portrait)');
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
-const pages=[
+const specimens=[
  {chapter:'البداية',title:'الأمان والعلاقة',label:'الفصل الأول',text:['إلا شاور ولا عطاك شي حاجة، جاوبيه بنظرة وكلمة واستناي الرد ديالو. تبعي الحاجة اللي شدات انتباهو، حتى إلا كانت غير معلقة.','خصصي وقت قصير كل نهار للعب اللي هو كيختار. خليه يقود اللعب، ووصفي شنو كيدير بلا ما تصححي كل حركة.'],quote:'تبعي الحاجة اللي شدات انتباهو.'},
  {chapter:'البداية',title:'ملي يفلت الصبر',label:'فالحياة اليومية',text:['إلا عيطتي، رجعي ليه ملي تهدني وقولي «عيطت عليك، سمح لي. المرة الجاية غادي نهضر بهدوء». الحد اللي كان ضروري باقي كاين.'],quote:'ممكن نصلحو العلاقة ونبقاو واضحين فالحدود.'},
  {chapter:'كيفاش نهضرو',title:'كلام كيبدا من نظرة',label:'اللغة',text:['فوقت اللباس ولا المشي، سمي الحاجة اللي هو كيشوف وديري وقفة. استعملي كلمات بسيطة بلا ما تحولي كل لحظة لسؤال.','كل واحد فالدار يقدر يهضر باللغة اللي مرتاح فيها. إلا خلط كلمات من لغات مختلفة، جاوبيه على المعنى وعطيه مثال طبيعي.']},
  {chapter:'كيفاش نهضرو',title:'كتاب بين جوج',label:'لقطة من النهار',image:'reading-page.jpg',painted:true,alt:'الأم والطفل كيتفرجو فكتاب',caption:'إلا شدّاتو صورة، بقاو فيها شوية.',text:['ما ضروريش تقراي كل صفحة. إلا وقف عند صورة ديال قط، علقي على القط وخليه يقلب الصفحة فوقتما بغا.']},
  {chapter:'روتين النهار',title:'ترتيب واضح ومرن',label:'النهار',text:['ثبّتي وقت الفياق والوجبات والنوم نسبيا. بيناتهم خلي اللعب والحركة والراحة على حساب نهار الطفل.','مثال: فطور، خرجة، غدا، قيلولة حسب الحاجة، لعب، عشا، سنان وقصة. إلا تبدل شي وقت، حافظي على الترتيب اللي كيعرف.']},
- {chapter:'روتين النهار',title:'مرة أخيرة',label:'من اللعب للدار',image:'last-slide.png',spot:true,alt:'الأم كتوري ولدها مرة أخيرة فالزحليقة',caption:'اتفقي معاه على آخر دورة قبل ما تمشيو.',text:['قبل تبديل النشاط قولي «مرة أخيرة فالزحليقة، ومن بعد نمشيو». عطيه دور صغير، بحال يهز القبعة ديالو.']}
+ {chapter:'روتين النهار',title:'مرة أخيرة',label:'من اللعب للدار',image:'last-slide.png',spot:true,alt:'الأم كتوري ولدها مرة أخيرة فالزحليقة',caption:'اتفقي معاه على آخر دورة قبل ما تمشيو.',text:['قبل ما تسالي الخرجة، قرّبي ليه وقولي «مرة أخيرة فالزحليقة، ومن بعد نمشيو». منين يسالي، تبعي اللي قلتي وعطيه دور صغير، بحال يهز القبعة ديالو.','إلا طلب دورة أخرى، قولي «باقي باغي تلعب، فهمتك. دابا غادي نمشيو». عطيه اختيار فطريقة الخروج: يمشي حداك ولا يشد يدك.','إلا بكى، نقصي الهضرة وبقاي قريبة. ما خاصوش يرضى باش تمشيو. ملي تهدأ اللحظة، قولي ليه شنو غادي تديرو من بعد: «دابا نمشيو للدار ونشربو الما».']}
 ];
-const chapterStarts=[0,2,4];
+const pages=[];
+const chapterStarts=[];
+for(const [i,chapter] of chapters.entries()){
+ chapterStarts.push(pages.length);
+ if(i===0){pages.push(specimens[0],specimens[1]);}
+ else if(i===5){pages.push(specimens[2],specimens[3]);}
+ else if(i===6){pages.push(specimens[4],specimens[5]);}
+ else pages.push(chapter);
+}
+pages.push({chapter:'المصادر',title:'المصادر',label:'المراجع',text:[],sources:[
+ ['CDC · علامات النمو حسب العمر','https://www.cdc.gov/act-early/milestones/index.html'],
+ ['CDC · فحص النمو والتوحد','https://www.cdc.gov/autism/hcp/diagnosis/screening.html'],
+ ['WHO · الحركة والنعاس والشاشة','https://iris.who.int/bitstream/handle/10665/325147/WHO-NMH-PND-2019.4-eng.pdf'],
+ ['UNICEF · التربية والتغذية','https://www.unicef.org/parenting'],
+ ['CDC · الوقاية من الشرقة','https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html'],
+ ['AAP · الفلوريد والعناية بالسنان','https://www.healthychildren.org/English/healthy-living/oral-health/Pages/FAQ-Fluoride-and-Children.aspx'],
+ ['AAP · كرسي الطوموبيل','https://www.healthychildren.org/english/safety-prevention/on-the-go/pages/rear-facing-car-seats-for-infants-toddlers.aspx']
+]});
+chapterStarts.push(pages.length-1);
 let index=0, engine=null;
 let focusBeforeDialog=null;
 function leaf(at){
  const data=pages[at], page=document.createElement('article');
- page.className='leaf'+(data.image?' picture-leaf':'')+(data.painted?' painted-leaf':'')+(data.spot?' spot-leaf':'');
+ page.className='leaf'+(data.image?' picture-leaf':'')+(data.painted?' painted-leaf':'')+(data.spot?' spot-leaf':'')+(data.plate?' plate-leaf':'');
  page.dataset.page=at;
  const content=document.createElement('div');
  content.className='replica-content';
@@ -39,10 +60,22 @@ function leaf(at){
   img.src=data.image;img.alt=data.alt;
   const caption=document.createElement('figcaption');caption.textContent=data.caption;
   figure.append(img,caption);
-  if(data.spot)content.append(figure);else content.prepend(figure);
+  if(data.spot||data.plate)content.append(figure);else content.prepend(figure);
  }else add('i','','ornament').setAttribute('aria-hidden','true');
  for(const text of data.text)add('p',text);
  if(data.quote)add('blockquote',data.quote);
+ if(data.extra){
+  const note=document.createElement('details');
+  note.className='extra-note';
+  const summary=document.createElement('summary');
+  summary.textContent='بغيت نعرف أكثر';
+  const text=document.createElement('p');text.textContent=data.extra;
+  note.append(summary,text);content.append(note);
+ }
+ if(data.sources)for(const [label,href] of data.sources){
+  const line=document.createElement('p'),link=document.createElement('a');
+  link.href=href;link.textContent=label;line.append(link);content.append(line);
+ }
  add('small',String(at+1).padStart(2,'0'),'page-num');
  page.append(content);
  return page;
@@ -75,6 +108,7 @@ function open(at){
   foldCornerOnHover:true,respectReducedMotion:true,pageBackground:'#f9f8ef'
  });
  engine.on('flip',()=>{index=engine.getCurrentPageIndex();route(index);update();});
+ engine.on('changeState',()=>binding.classList.toggle('turning',engine.getState()!=='read'));
  engine.on('changeOrientation',()=>requestAnimationFrame(update));
  engine.loadFromHTML(pages.map((_,n)=>leaf(n)));
  go(at);
@@ -103,7 +137,7 @@ function excerpt(node,raw,term){
 }
 function renderLookup(filter){
  const term=normalized(query.value);
- const entries=filter?(term?pages.map((_,i)=>i).filter(i=>[pages[i].chapter,pages[i].title,...pages[i].text].some(x=>normalized(x).includes(term))):[]):chapterStarts;
+ const entries=filter?(term?pages.map((_,i)=>i).filter(i=>[pages[i].chapter,pages[i].title,...pages[i].text,pages[i].extra||''].some(x=>normalized(x).includes(term))):[]):chapterStarts;
  matches.replaceChildren();
  for(const at of entries){
   const row=document.createElement('li'),button=document.createElement('button');
@@ -115,7 +149,7 @@ function renderLookup(filter){
   button.append(name,folio);
   if(filter){
    const detail=document.createElement('small');
-   excerpt(detail,pages[at].text.find(x=>normalized(x).includes(term))||pages[at].text[0],term);
+   excerpt(detail,[...pages[at].text,pages[at].extra||''].find(x=>normalized(x).includes(term))||pages[at].text[0]||pages[at].title,term);
    button.append(detail);
   }
   if(!filter&&pages[index].chapter===pages[at].chapter)button.setAttribute('aria-current','page');
@@ -130,18 +164,29 @@ function showLookup(search){
  query.value='';document.querySelector('#search-label').hidden=!search;
  lookup.classList.toggle('search-mode',search);
  document.querySelector('#lookup-title').textContent=search?'البحث':'الفهرس';
- renderLookup(search);lookup.showModal();
+ renderLookup(search);
+ veil.classList.toggle('search-veil',search);
+ veil.hidden=false;
+ sheets.inert=true;
+ lookup.show();
  if(search)query.focus({preventScroll:true});
 }
 query.oninput=()=>renderLookup(true);
 document.querySelector('#toc-open').onclick=()=>showLookup(false);
 document.querySelector('#search-open').onclick=()=>showLookup(true);
 document.querySelector('#lookup-close').onclick=()=>lookup.close();
-lookup.addEventListener('click',event=>{if(event.target===lookup)lookup.close();});
-lookup.addEventListener('close',()=>focusBeforeDialog?.focus({preventScroll:true}));
+veil.onclick=()=>lookup.close();
+document.addEventListener('pointerdown',event=>{
+ if(lookup.open&&!lookup.contains(event.target)&&!event.target.closest('#search-open,#toc-open'))lookup.close();
+},{capture:true});
+lookup.addEventListener('close',()=>{
+ veil.hidden=true;sheets.inert=false;
+ focusBeforeDialog?.focus({preventScroll:true});
+});
 document.querySelector('#back-cover').onclick=()=>{lookup.close();reading.hidden=true;cover.hidden=false;document.body.classList.remove('book-open');history.replaceState(null,'',location.pathname);document.querySelector('#open').focus();};
 document.addEventListener('keydown',event=>{
- if(reading.hidden||lookup.open)return;
+ if(lookup.open){if(event.key==='Escape')lookup.close();return;}
+ if(reading.hidden)return;
  if(event.key==='ArrowLeft')flip(1);
  if(event.key==='ArrowRight')flip(-1);
 });
@@ -155,14 +200,15 @@ window.addEventListener('resize',()=>{
  resizeFrame=requestAnimationFrame(()=>{if(engine&&!reading.hidden)engine.updateSettings(leafDimensions());});
 });
 let releaseGesture=null;
-sheets.addEventListener('pointerdown',event=>{
- if(!engine||event.button!==0)return;
+window.addEventListener('pointerdown',event=>{
+ if(!engine||event.button!==0||!sheets.contains(event.target))return;
  const leaf=engine.getPageElement(engine.getCurrentPageIndex());
  const width=leaf?.getBoundingClientRect().width||sheets.clientWidth;
  const rect=sheets.getBoundingClientRect();
  const offset=event.clientX-rect.left;
  if(event.pointerType==='mouse'&&offset>width*.18&&offset<rect.width-width*.18)return;
- releaseGesture={id:event.pointerId,x:event.clientX,y:event.clientY,page:engine.getCurrentPageIndex(),width};
+ const corner=(offset<width*.2||offset>rect.width-width*.2)&&(event.clientY<rect.top+rect.height*.25||event.clientY>rect.bottom-rect.height*.25);
+ releaseGesture={id:event.pointerId,x:event.clientX,y:event.clientY,page:engine.getCurrentPageIndex(),width,quickCorner:event.pointerType==='touch'&&corner};
 },{capture:true});
 window.addEventListener('pointercancel',()=>{releaseGesture=null;},{capture:true});
 window.addEventListener('pointerup',event=>{
@@ -170,7 +216,7 @@ window.addEventListener('pointerup',event=>{
  if(!origin||origin.id!==event.pointerId)return;
  releaseGesture=null;
  const dx=event.clientX-origin.x,dy=event.clientY-origin.y;
- if(Math.abs(dx)<origin.width*.49||Math.abs(dx)<Math.abs(dy)*1.12){
+ if(Math.abs(dx)<origin.width*(origin.quickCorner ? .25 : .49)||Math.abs(dx)<Math.abs(dy)*.95){
   if(Math.abs(dx)>12&&engine?.getCurrentPageIndex()===origin.page)engine.cancelTurn();
   return;
  }
@@ -178,9 +224,20 @@ window.addEventListener('pointerup',event=>{
  const verify=(attempt=0)=>{
   if(!engine||reading.hidden||engine.getCurrentPageIndex()!==origin.page)return;
   if(engine.isAnimating()&&attempt<12){setTimeout(()=>verify(attempt+1),75);return;}
-  if(!engine.isAnimating())flip(direction);
+  if(engine.isAnimating())engine.cancelTurn();
+  if(engine.getCurrentPageIndex()!==origin.page)return;
+  const moved=direction>0?engine.flipNext('bottom'):engine.flipPrev('bottom');
+  if(!moved){
+   engine.cancelTurn();
+   if(direction>0&&engine.canTurn('next'))engine.turnToNextPage();
+   if(direction<0&&engine.canTurn('prev'))engine.turnToPrevPage();
+  }
  };
  setTimeout(verify,160);
 },{capture:true});
-const start=/^#p([1-6])$/.exec(location.hash);
-if(start)open(Number(start[1])-1);
+function followPageLink(){
+ const start=/^#p(\d+)$/.exec(location.hash);
+ if(start&&Number(start[1])>=1&&Number(start[1])<=pages.length)open(Number(start[1])-1);
+}
+window.addEventListener('hashchange',followPageLink);
+followPageLink();

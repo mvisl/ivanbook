@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>من عام لثلاثة · الطبعة المصوّرة</title>
-<link rel="stylesheet" href="edition.css?v=3">
+<link rel="stylesheet" href="edition.css?v=5">
 <main>
   <section class="cover" id="cover">
     <div class="cover-type">
@@ -26,7 +26,7 @@
       <span id="count" aria-live="polite"></span>
       <button id="next" type="button" aria-label="الصفحة التالية">←</button>
     </footer>
-    <dialog id="lookup">
+    <div id="lookup-veil" hidden></div><dialog id="lookup">
       <div class="dialog-head"><h2 id="lookup-title">الفهرس</h2><button id="lookup-close" class="round" type="button" aria-label="سدّي">×</button></div>
       <div id="search-label" class="search-pill" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15 15 5 5"/></svg><input aria-label="قلّبي فالفصول" placeholder="قلّبي فالفصول" type="search" id="query"></div>
       <ol id="matches"></ol>
@@ -34,5 +34,5 @@
     </dialog>
   </section>
 </main>
-<script type="module" src="edition.js?v=3"></script>
+<script type="module" src="edition.js?v=5"></script>
 </html>
