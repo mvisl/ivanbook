@@ -1,5 +1,6 @@
 import {chapters} from './chapters.js';
 import {PageFlip} from './vendor/flipbook.js';
+const rtl=document.documentElement.dir==='rtl';
 const cover=document.querySelector('#cover');
 const reading=document.querySelector('#reading');
 const sheets=document.querySelector('#sheets');
@@ -38,7 +39,7 @@ pages.push({chapter:'المصادر',title:'المصادر',label:'المراج�
  ['AAP · كرسي الطوموبيل','https://www.healthychildren.org/english/safety-prevention/on-the-go/pages/rear-facing-car-seats-for-infants-toddlers.aspx']
 ]});
 chapterStarts.push(pages.length-1);
-for(const side of ['right','left'])pages.push({chapter:'الخاتمة',title:side==='right'?'من عام لثلاثة':'',text:[],endpaper:side});
+for(const side of (rtl?['right','left']:['left','right']))pages.push({chapter:'الخاتمة',title:side==='right'?'من عام لثلاثة':'',text:[],endpaper:side});
 let index=0, engine=null;
 let focusBeforeDialog=null;
 const tourKey='ivanbook.tour';
@@ -162,7 +163,7 @@ function leaf(at){
  }
  const folio=add('small',String(at+1),'page-num');
  page.append(content,folio);
- page.classList.add(at%2?'folio-left':'folio-right');
+ page.classList.add((at%2===0)===rtl?'folio-right':'folio-left');
  return page;
 }
 function update(){
@@ -173,7 +174,23 @@ function update(){
  document.querySelector('#count').textContent=visible.length?visible.map(n=>n+1).join('–'):String(index+1);
  document.querySelector('#count').setAttribute('aria-label',`الصفحة ${index+1} من ${pages.length}`);
 }
-function route(at){history.replaceState(null,'',`#p${at+1}`);}
+const placeKey='ivanbook.place';
+function resumePage(){
+ const n=Number(readPref(placeKey));
+ return Number.isInteger(n)&&n>0&&n<pages.length-2?n:0;
+}
+function labelCover(){
+ const n=resumePage();
+ document.querySelector('#begin-label').textContent=n?'كمّلي القراية · '+(n+1):'بداي القراية';
+}
+labelCover();
+if(!rtl){
+ document.querySelector('#previous').textContent='←';
+ document.querySelector('#next').textContent='→';
+ document.querySelector('.begin-arrow').textContent='→';
+}
+cover.addEventListener('touchmove',event=>{if(event.touches.length===1)event.preventDefault()},{passive:false});
+function route(at){savePref(placeKey,at);history.replaceState(null,'',`#p${at+1}`);}
 function go(at){
  engine.turnToPage(at);
  index=engine.getCurrentPageIndex();
@@ -189,7 +206,7 @@ function open(at){
  if(engine){engine.update();go(at);return;}
  engine=new PageFlip(sheets,{
   ...leafDimensions(),sizing:'responsive',maxWidth:900,minHeight:280,maxHeight:1600,
-  autoSize:false,usePortrait:true,readingDirection:'rtl',initialPage:at,drawShadow:true,
+  autoSize:false,usePortrait:true,readingDirection:rtl?'rtl':'ltr',initialPage:at,drawShadow:true,
   maxShadowOpacity:.36,flippingTime:540,allowTouchScroll:false,flipOnClick:'corners',
   foldCornerOnHover:true,respectReducedMotion:true,pageBackground:'#f9f8ef'
  });
@@ -208,7 +225,24 @@ function flip(direction){
   engine.updateSettings({flippingTime:540});
  }
 }
-document.querySelector('#open').onclick=()=>open(0);
+function showCorner(){
+ if(calm.matches||readPref('ivanbook.corner'))return;
+ savePref('ivanbook.corner','seen');
+ const hint=document.createElement('span');
+ hint.className='turn-cue';
+ hint.setAttribute('aria-hidden','true');
+ binding.append(hint);
+ const clear=()=>{
+  hint.remove();
+  document.removeEventListener('pointerdown',clear,true);
+  document.removeEventListener('keydown',clear,true);
+ };
+ document.addEventListener('pointerdown',clear,true);
+ document.addEventListener('keydown',clear,true);
+ hint.addEventListener('animationend',clear,{once:true});
+ setTimeout(clear,1550);
+}
+document.querySelector('#open').onclick=()=>{open(resumePage());showCorner()};
 document.querySelector('#previous').onclick=()=>flip(-1);
 document.querySelector('#next').onclick=()=>flip(1);
 function normalized(value){
@@ -260,6 +294,11 @@ function showLookup(search){
  sheets.inert=true;
  lookup.show();
  if(search)query.focus({preventScroll:true});
+ else{
+  const active=matches.querySelector('[aria-current]');
+  matches.scrollTop=active?active.offsetTop-matches.offsetTop-matches.clientHeight*.38:0;
+  document.querySelector('#lookup-close').focus({preventScroll:true});
+ }
 }
 query.oninput=()=>renderLookup(true);
 document.querySelector('#toc-open').onclick=()=>showLookup(false);
@@ -273,12 +312,12 @@ lookup.addEventListener('close',()=>{
  veil.hidden=true;sheets.inert=false;
  focusBeforeDialog?.focus({preventScroll:true});
 });
-document.querySelector('#back-cover').onclick=()=>{lookup.close();reading.hidden=true;cover.hidden=false;document.body.classList.remove('book-open');history.replaceState(null,'',location.pathname);document.querySelector('#open').focus();};
+document.querySelector('#back-cover').onclick=()=>{lookup.close();reading.hidden=true;labelCover();cover.hidden=false;document.body.classList.remove('book-open');history.replaceState(null,'',location.pathname);document.querySelector('#open').focus();};
 document.addEventListener('keydown',event=>{
  if(lookup.open){if(event.key==='Escape')lookup.close();return;}
  if(reading.hidden)return;
- if(event.key==='ArrowLeft')flip(1);
- if(event.key==='ArrowRight')flip(-1);
+ if(event.key==='ArrowLeft')flip(rtl?1:-1);
+ if(event.key==='ArrowRight')flip(rtl?-1:1);
 });
 single.addEventListener('change',()=>{
  if(!engine||reading.hidden)return;
@@ -310,7 +349,7 @@ window.addEventListener('pointerup',event=>{
   if(Math.abs(dx)>12&&engine?.getCurrentPageIndex()===origin.page)engine.cancelTurn();
   return;
  }
- const direction=dx>0?1:-1;
+ const direction=(dx>0)===rtl?1:-1;
  const verify=(attempt=0)=>{
   if(!engine||reading.hidden||engine.getCurrentPageIndex()!==origin.page)return;
   if(engine.isAnimating()&&attempt<12){setTimeout(()=>verify(attempt+1),75);return;}

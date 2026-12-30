@@ -152,12 +152,6 @@ dialog.search-mode{left:auto;right:max(13px,calc((100vw - min(100vw,(100dvh - 8p
   .reading>.folio{bottom:1.6dvh}
 }
 
-body:not(.book-open) main{padding:0;min-height:100dvh}
-.cover{width:min(100vw,calc(100dvh * 1095 / 1437))}
-.cover #open,.cover img{display:block;width:100%;padding:0}
-.cover #open{box-shadow:0 8px 28px #17211542}
-.cover img{height:auto}
-
 /* Reserve space for the copy and let the painting take the balance. */
 .sheets.stf__parent :is(.plate-leaf,.spot-leaf) .replica-content{
   display:flex;flex-direction:column;justify-content:flex-start;overflow:auto;
@@ -241,3 +235,116 @@ body:not(.book-open) main{padding:0;min-height:100dvh}
  .left .end-art{background-position:7.5% 50%}
 }
 .reading button,.reading [role=button],.reading summary,#open{-webkit-tap-highlight-color:transparent}
+
+/* Closed book. Only the cloth joint changes sides with reading direction. */
+html:has(body:not(.book-open)),body:not(.book-open){
+  overflow:hidden;overscroll-behavior:none;height:100%;
+}
+body:not(.book-open) main{
+  position:fixed;inset:0;height:100%;height:100dvh;min-height:0;
+  padding:0;overflow:hidden;touch-action:pinch-zoom;background:#e7e8df;
+}
+.cover{
+  position:relative;width:min(100%,74dvh);height:100%;overflow:hidden;
+  background:repeating-linear-gradient(90deg,#fff4bc04 0 1px,transparent 1px 2px),
+    repeating-linear-gradient(#0001 0 1px,transparent 1px 2px),#1b291b;
+  box-shadow:inset 1px 2px 5px #ecdf9980,inset -2px -3px 9px #000a,0 9px 24px #16241655;
+  border-radius:5px;
+}
+.cover::before{
+  content:"";position:absolute;inset-block:0;inset-inline-start:0;width:8%;
+  background:url(cloth.jpg) 1.5% center / 1333% 100%;
+  pointer-events:none;
+}
+html[dir=rtl] .cover::before{transform:scaleX(-1)}
+.cover .front-board{
+  position:absolute;inset:0;width:100%;height:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:space-evenly;gap:clamp(5px,2.2dvh,22px);
+  padding-block:max(3dvh,env(safe-area-inset-top)) max(4dvh,env(safe-area-inset-bottom));
+  padding-inline:12% 5%;touch-action:pinch-zoom;user-select:none;-webkit-touch-callout:none;
+}
+.cover .front-board::before{
+  content:"";position:absolute;inset-inline:10% 3%;
+  top:max(1.6dvh,env(safe-area-inset-top));bottom:max(1.6dvh,env(safe-area-inset-bottom));
+  pointer-events:none;border:1px solid #dcb96ac7;border-radius:5% / 3%;
+}
+.jacket-art{
+  width:min(100%,55dvh);aspect-ratio:904/1298;flex:none;
+  background:url(cloth.jpg) 69% 48% / 121.13% 110.71%;
+  mask-image:linear-gradient(90deg,transparent,#000 7% 93%,transparent),linear-gradient(transparent,#000 5% 96%,transparent);
+  mask-composite:intersect;
+}
+.begin{
+  display:flex;align-items:center;justify-content:center;gap:.8em;min-height:46px;
+  padding:2px 1.5em;border-radius:40px;color:#192d20;
+  background:linear-gradient(155deg,#fff1be,#d5ac60);
+  font-size:clamp(18px,2.6dvh,24px);box-shadow:0 3px 9px #0005,inset 0 1px #fff9;
+}
+.begin-arrow{font-family:serif}
+#open:active{transform:translateY(1px)}
+@media(orientation:portrait) and (max-width:680px){
+  .cover{width:100%;border-radius:0}
+}
+@media(max-height:600px){
+ .jacket-art{width:min(100%,49dvh)}
+ .begin{font-size:16px;min-height:44px}
+}
+html[dir=ltr] .sheets.stf__parent .leaf{direction:ltr}
+html[dir=ltr] .leaf>.page-num{direction:ltr}
+.turn-cue{
+ position:absolute;pointer-events:none;z-index:4;
+ inset-inline-end:2.6%;bottom:calc(1.55% + 9px);
+ width:clamp(34px,6dvh,52px);aspect-ratio:1;
+ background:linear-gradient(45deg,#b6a78e,#e4dac4 47%,#fffef5 51%,#e8d9ba 68%,#c4ad8b);
+ clip-path:polygon(0 0,100% 100%,0 100%);
+ transform-origin:bottom left;
+ filter:drop-shadow(3px -3px 5px #4b331c42);
+ animation:lift-tip 1.35s ease-in-out both;
+}
+html[dir=ltr] .turn-cue{transform-origin:bottom right;scale:-1 1;transform-origin:center}
+@keyframes lift-tip{
+ 0%,15%,100%{transform:scale(0);opacity:0}
+ 47%,65%{transform:scale(1);opacity:1}
+}
+@media(max-width:680px),(orientation:portrait){
+ .turn-cue{bottom:5px;inset-inline-end:1px}
+}
+@media(prefers-reduced-motion:reduce){.turn-cue{display:none}}
+
+/* Contents float on the colours of the actual spread. */
+#lookup-veil:not(.search-veil){
+  background:linear-gradient(135deg,#182e23d9,#18261ebf 52%,#372f1dda);
+  -webkit-backdrop-filter:blur(28px) saturate(1.6);
+  backdrop-filter:blur(28px) saturate(1.6);
+}
+#lookup[open]:not(.search-mode){
+  position:fixed;inset:0;margin:auto;width:min(100%,680px);max-width:none;
+  height:100dvh;max-height:none;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  background:transparent;color:#fffdf1;box-shadow:none;border-radius:0;overflow:hidden;
+  padding:max(20px,env(safe-area-inset-top)) max(7%,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(7%,env(safe-area-inset-left));
+}
+#lookup:not(.search-mode) #lookup-title{font-size:clamp(34px,5vh,48px);color:#ffe1a1}
+#lookup:not(.search-mode) #lookup-close{color:inherit;background:transparent;font-size:28px}
+#lookup:not(.search-mode) ol{
+  overflow:auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y;
+  margin:8px 0;padding:8px 0;
+  mask-image:linear-gradient(transparent,black 12px,black calc(100% - 12px),transparent);
+}
+#lookup:not(.search-mode) li button{
+  font-size:clamp(23px,3.1dvh,30px);line-height:1.45;padding:12px 0;
+  color:inherit;
+}
+#lookup:not(.search-mode) .lookup-page{font:italic .69em Georgia,serif;color:#ede5d0}
+#lookup:not(.search-mode) li button:is([aria-current=page],:hover),
+#lookup:not(.search-mode) [aria-current=page] .lookup-page{color:#ffda88;font-weight:400}
+#lookup:not(.search-mode) [aria-current=page] span:first-child:after{content:' ✦';font-size:.55em;vertical-align:middle}
+#back-cover{color:#ffe4ae;justify-self:start;padding:0;min-height:44px}
+#lookup:not(.search-mode) :focus-visible{outline-color:#ffda88}
+/* WebKit may composite the paper above a backdrop filter. Blur its own layer. */
+.reading:has(#lookup[open]:not(.search-mode))>.binding{
+ filter:blur(23px) saturate(1.5);
+}
+.reading:has(#lookup[open]:not(.search-mode))>.rail{visibility:hidden}
+#lookup-veil:not(.search-veil){backdrop-filter:none;-webkit-backdrop-filter:none}
+#lookup:not(.search-mode) #lookup-close:focus-visible{outline:none;color:#ffda88}
+html:has(#lookup[open]:not(.search-mode)){overflow:hidden;overscroll-behavior:none}
