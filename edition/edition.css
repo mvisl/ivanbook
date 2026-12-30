@@ -168,3 +168,30 @@ body:not(.book-open) main{padding:0;min-height:100dvh}
   .cover .kicker{display:none}
   .cover button{margin-top:.2em}
 }
+
+/* The stationary boards surround the engine's actual hit area. */
+@media(min-width:681px) and (orientation:landscape){
+  .reading{width:min(100%,149dvh)}
+  .binding{
+    padding:0 2.55% 9px;background:transparent url(binding.svg) center/100% 100% no-repeat;
+    box-shadow:none;filter:drop-shadow(0 4px 5px #392c1a42);
+  }
+  .binding .sheets.stf__parent{
+    clip-path:url(#spread-edge);
+    height:calc(100dvh - max(3px,env(safe-area-inset-top)) - max(4px,env(safe-area-inset-bottom)) - 9px);
+  }
+  .binding:before{
+    content:"";position:absolute;pointer-events:none;z-index:1;
+    inset:0 2.55% 9px;clip-path:url(#spread-edge);
+    background:url(grain.svg),linear-gradient(115deg,#fff1dc,#fff8eb 52%,#ffefd3);
+    mix-blend-mode:multiply;
+  }
+  .binding:after{
+    inset:0 2.55% 9px;width:auto;clip-path:url(#spread-edge);
+    background:linear-gradient(90deg,#96663742,transparent 1.8%,transparent 43%,#fff8e528 46%,#98632c21 49%,#70441957 49.87%,#48270f9c 50%,#70441961 50.2%,#95591a33 51%,#85551d0d 55%,transparent 60%,transparent 98%,#96663740),
+      linear-gradient(#ac713327,transparent 6%,transparent 95%,#99622830);
+  }
+  .reading>.rail{inset-inline:3.3%}
+  .reading>header{top:2.2dvh}
+  .reading>.folio{bottom:1.6dvh}
+}

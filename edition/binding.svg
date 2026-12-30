@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1500 1000" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="board" x2="0" y2="1">
+      <stop stop-color="#526044"/><stop offset=".02" stop-color="#303d2a"/>
+      <stop offset=".97" stop-color="#35432e"/><stop offset="1" stop-color="#192319"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#bf9968"/><stop offset=".009" stop-color="#f4dfbb"/>
+      <stop offset=".018" stop-color="#dec49b"/><stop offset=".04" stop-color="#eed7b0"/>
+      <stop offset=".85" stop-color="#dec49a"/><stop offset="1" stop-color="#896338"/>
+    </linearGradient>
+    <path id="sheet" d="M14 32 Q14 25 21 24 C242 17 665 1 750 27 V990 C690 972 180 985 19 981 Q12 981 12 975Z" fill="url(#edge)" stroke="#775831" stroke-opacity=".56"/>
+    <g id="pile">
+      <path d="M1 33 Q1 15 18 15 L703 11 Q732 10 750 21 V999 Q730 999 717 993 L15 996 Q1 996 1 982Z" fill="url(#board)"/>
+      <use xlink:href="#sheet"/>
+      <use xlink:href="#sheet" transform="translate(4 -1) scale(.995 1)"/>
+      <use xlink:href="#sheet" transform="translate(10 -2) scale(.987 1)"/>
+      <use xlink:href="#sheet" transform="translate(17 -4) scale(.978 1)"/>
+      <use xlink:href="#sheet" transform="translate(21 -5) scale(.972 1)"/>
+    </g>
+  </defs>
+  <use xlink:href="#pile"/>
+  <use xlink:href="#pile" transform="translate(1500) scale(-1 1)"/>
+</svg>
