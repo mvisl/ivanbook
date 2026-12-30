@@ -140,7 +140,10 @@ document.querySelector('#previous').onclick=()=>flip(-1);
 document.querySelector('#next').onclick=()=>flip(1);
 binding.addEventListener('pointerdown',event=>{
  if(turn||event.button!==0||event.target.closest('a,button'))return;
- if(event.pointerType==='mouse'&&event.target===binding)return;
+ if(event.pointerType==='mouse'){
+  const rect=binding.getBoundingClientRect(), x=event.clientX-rect.left;
+  if(x>Math.min(92,rect.width*.16)&&x<rect.width-Math.min(92,rect.width*.16))return;
+ }
  drag={id:event.pointerId,x:event.clientX,y:event.clientY,at:performance.now()};
  if(event.pointerType==='mouse'){
   binding.classList.add('mouse-turn');
