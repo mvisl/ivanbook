@@ -18,6 +18,7 @@ const specimens=[
  {chapter:'روتين النهار',title:'ترتيب واضح ومرن',label:'النهار',text:['ثبّتي وقت الفياق والوجبات والنوم نسبيا. بيناتهم خلي اللعب والحركة والراحة على حساب نهار الطفل.','مثال: فطور، خرجة، غدا، قيلولة حسب الحاجة، لعب، عشا، سنان وقصة. إلا تبدل شي وقت، حافظي على الترتيب اللي كيعرف.']},
  {chapter:'روتين النهار',title:'مرة أخيرة',label:'من اللعب للدار',image:'last-slide.png',spot:true,alt:'الأم كتوري ولدها مرة أخيرة فالزحليقة',caption:'اتفقي معاه على آخر دورة قبل ما تمشيو.',text:['قبل ما تسالي الخرجة، قرّبي ليه وقولي «مرة أخيرة فالزحليقة، ومن بعد نمشيو». منين يسالي، تبعي اللي قلتي وعطيه دور صغير، بحال يهز القبعة ديالو.','إلا طلب دورة أخرى، قولي «باقي باغي تلعب، فهمتك. دابا غادي نمشيو». عطيه اختيار فطريقة الخروج: يمشي حداك ولا يشد يدك.','إلا بكى، نقصي الهضرة وبقاي قريبة. ما خاصوش يرضى باش تمشيو. ملي تهدأ اللحظة، قولي ليه شنو غادي تديرو من بعد: «دابا نمشيو للدار ونشربو الما».']}
 ];
+specimens[0].extra='مثلاً، إلا شاور إيفان للطير، قولي «شفتي الطير؟» وتسناي شوية. إلا حرّك يديه، حرّكي يديك حتى نتي وقولي «طار!» وخليه هو يختار واش يكمل اللعبة.';
 const pages=[];
 const chapterStarts=[];
 for(const [i,chapter] of chapters.entries()){
@@ -37,12 +38,94 @@ pages.push({chapter:'المصادر',title:'المصادر',label:'المراج�
  ['AAP · كرسي الطوموبيل','https://www.healthychildren.org/english/safety-prevention/on-the-go/pages/rear-facing-car-seats-for-infants-toddlers.aspx']
 ]});
 chapterStarts.push(pages.length-1);
+for(const side of ['right','left'])pages.push({chapter:'الخاتمة',title:side==='right'?'من عام لثلاثة':'',text:[],endpaper:side});
 let index=0, engine=null;
 let focusBeforeDialog=null;
+const tourKey='ivanbook.tour';
+let tourShown=false;
+const lessons=new Map();
+let delay;
+function scheduleTour(at){
+ clearTimeout(delay);
+ if(tourShown||Number(readPref(tourKey))>=3)return;
+ const show=lessons.get(at);
+ if(show)delay=setTimeout(()=>{if(!lookup.open&&!reading.hidden&&!binding.classList.contains('turning'))show()},1650);
+}
+function readPref(key){try{return localStorage.getItem(key)}catch{return null}}
+function savePref(key,value){try{localStorage.setItem(key,value)}catch{}}
+function attachInterest(content,note,at){
+ const paragraph=content.querySelector('p');
+ if(!paragraph)return;
+ const key='ivanbook.interest.'+at;
+ const tools=document.createElement('div');
+ tools.className='interest';tools.hidden=true;
+ tools.innerHTML='<button type="button">＋ بغيت نعرف أكثر</button>';
+ const plus=tools.firstElementChild;
+ const votes=document.createElement('div');
+ votes.className='votes';
+ content.insertBefore(votes,note);
+ for(const [vote,label] of [['yes','مهم عندي'],['no','ماشي مهم عندي']]){
+  const button=document.createElement('button');
+  button.type='button';
+  button.setAttribute('aria-label',label);
+  button.dataset.vote=vote;
+  button.setAttribute('aria-pressed',readPref(key)===vote);
+  button.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 10h4v11H3zM7 11l5-6V2q4 0 3 5l-.5 2H20q2 0 1.5 3l-2 7q-.5 2-3 2H7Z"/></svg>';
+  button.onclick=()=>{
+   dismiss(3);tools.hidden=true;paragraph.setAttribute('aria-expanded','false');
+   const active=button.getAttribute('aria-pressed')!=='true';
+   savePref(key,active?vote:'');
+   for(const option of votes.children)option.setAttribute('aria-pressed',active&&option===button);
+  };
+  votes.append(button);
+ }
+ const hint=document.createElement('div');
+ hint.className='tip';
+ hint.innerHTML='<span>شدّك هاد الموضوع؟ ضغطي على الفقرة، ومن بعد على ＋ باش تعرفي أكثر.</span><button type="button" aria-label="سدّي">×</button>';
+ const skips=Number(readPref(tourKey)||0);
+ hint.hidden=true;
+ lessons.set(at,()=>{
+  if(tourShown||!tools.hidden||Number(readPref(tourKey))>=3||!paragraph.getClientRects().length)return;
+  tourShown=true;
+  hint.hidden=false;
+  paragraph.classList.add('lesson');
+ });
+ paragraph.onpointerenter=e=>{if(e.pointerType==='mouse')scheduleTour(at)};
+ paragraph.after(hint,tools);
+ function dismiss(value){
+  savePref(tourKey,value);
+  hint.hidden=true;paragraph.classList.remove('lesson');
+ }
+ hint.querySelector('button').onclick=()=>dismiss(skips+1);
+ paragraph.tabIndex=0;paragraph.setAttribute('role','button');
+ paragraph.setAttribute('aria-expanded','false');
+ function toggle(){
+  tools.hidden=!tools.hidden;
+  paragraph.setAttribute('aria-expanded',!tools.hidden);
+  if(!tools.hidden){hint.hidden=true;tourShown=true}
+  paragraph.classList.toggle('lesson',!tools.hidden);
+ }
+ paragraph.onclick=()=>{if(!getSelection()?.toString())toggle()};
+ paragraph.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}};
+ plus.onclick=()=>{
+  dismiss(3);toggle();note.open=true;
+  note.scrollIntoView({block:'nearest',behavior:calm.matches?'instant':'smooth'});
+ };
+ note.addEventListener('toggle',()=>{if(note.open)dismiss(3)});
+}
 function leaf(at){
  const data=pages[at], page=document.createElement('article');
  page.className='leaf'+(data.image?' picture-leaf':'')+(data.painted?' painted-leaf':'')+(data.spot?' spot-leaf':'')+(data.plate?' plate-leaf':'');
  page.dataset.page=at;
+ if(data.endpaper){
+  page.classList.add('endpaper',data.endpaper);
+  const close=document.createElement('button');
+  close.className='end-art';
+  close.setAttribute('aria-label',data.endpaper==='right'?'من عام لثلاثة · رجعي للغلاف':'رجعي للغلاف');
+  close.onclick=()=>document.querySelector('#back-cover').click();
+  page.append(close);
+  return page;
+ }
  const content=document.createElement('div');
  content.className='replica-content';
  const add=(tag,value,cls)=>{
@@ -57,7 +140,7 @@ function leaf(at){
   const figure=document.createElement('figure');
   figure.className='illustrated';
   const img=new Image();
-  img.src=data.image;img.alt=data.alt;
+  img.src=new URL(data.image,import.meta.url);img.alt=data.alt;
   const caption=document.createElement('figcaption');caption.textContent=data.caption;
   figure.append(img,caption);
   if(data.spot||data.plate)content.append(figure);else content.prepend(figure);
@@ -71,16 +154,19 @@ function leaf(at){
   summary.textContent='بغيت نعرف أكثر';
   const text=document.createElement('p');text.textContent=data.extra;
   note.append(summary,text);content.append(note);
+  attachInterest(content,note,at);
  }
  if(data.sources)for(const [label,href] of data.sources){
   const line=document.createElement('p'),link=document.createElement('a');
   link.href=href;link.textContent=label;line.append(link);content.append(line);
  }
- add('small',String(at+1).padStart(2,'0'),'page-num');
- page.append(content);
+ const folio=add('small',String(at+1),'page-num');
+ page.append(content,folio);
+ page.classList.add(at%2?'folio-left':'folio-right');
  return page;
 }
 function update(){
+ scheduleTour(index);
  document.querySelector('#previous').disabled=!engine?.canTurn('prev');
  document.querySelector('#next').disabled=!engine?.canTurn('next');
  const visible=engine?.getVisiblePages()||[];
@@ -116,7 +202,11 @@ function open(at){
 function flip(direction){
  if(!engine)return;
  if(calm.matches){if(direction>0)engine.turnToNextPage();else engine.turnToPrevPage();}
- else if(direction>0)engine.flipNext('bottom');else engine.flipPrev('bottom');
+ else if(engine.getState()==='read'){
+  engine.updateSettings({flippingTime:255});
+  if(direction>0)engine.flipNext('bottom');else engine.flipPrev('bottom');
+  engine.updateSettings({flippingTime:540});
+ }
 }
 document.querySelector('#open').onclick=()=>open(0);
 document.querySelector('#previous').onclick=()=>flip(-1);
