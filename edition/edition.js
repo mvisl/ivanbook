@@ -1,6 +1,6 @@
 import {chapters} from './chapters.js';
 import {PageFlip} from './vendor/flipbook.js';
-const rtl=document.documentElement.dir==='rtl';
+import {lang,rtl,t,translate,setupLanguage} from './languages.js?v=1';
 const cover=document.querySelector('#cover');
 const reading=document.querySelector('#reading');
 const sheets=document.querySelector('#sheets');
@@ -56,7 +56,15 @@ pages.push({chapter:'المصادر',title:'المصادر',label:'المراج�
  ['AAP · كرسي الطوموبيل','https://www.healthychildren.org/english/safety-prevention/on-the-go/pages/rear-facing-car-seats-for-infants-toddlers.aspx']
 ]});
 chapterStarts.push(pages.length-1);
-for(const side of (rtl?['right','left']:['left','right']))pages.push({chapter:'الخاتمة',title:side==='right'?'من عام لثلاثة':'',text:[],endpaper:side});
+try{await translate(pages)}catch(error){
+ if(lang!=='ary'){
+  const url=new URL(location.href);
+  url.searchParams.set('lang','ary');
+  location.replace(url);
+ }
+ throw error;
+}
+for(const side of (rtl?['right','left']:['left','right']))pages.push({chapter:t.end,title:side==='right'?t.title:'',text:[],endpaper:side});
 let index=0, engine=null;
 let focusBeforeDialog=null;
 const tourKey='ivanbook.tour';
@@ -77,12 +85,12 @@ function attachInterest(content,note,at,test){
  const key='ivanbook.interest.'+content.closest('article').dataset.source;
  const tools=document.createElement('div');
  tools.className='interest';tools.hidden=true;
- tools.innerHTML='<button type="button">＋ بغيت نعرف أكثر</button>';
+ tools.innerHTML='<button type="button">＋ '+t.more+'</button>';
  const plus=tools.firstElementChild;
  const votes=document.createElement('div');
  votes.className='votes';
  content.insertBefore(votes,note);
- for(const [vote,label] of [['yes','مهم عندي'],['no','ماشي مهم عندي']]){
+ for(const [vote,label] of [['yes',t.yes],['no',t.no]]){
   const button=document.createElement('button');
   button.type='button';
   button.setAttribute('aria-label',label);
@@ -99,7 +107,7 @@ function attachInterest(content,note,at,test){
  }
  const hint=document.createElement('div');
  hint.className='tip';
- hint.innerHTML='<span>شدّك هاد الموضوع؟ ضغطي على الفقرة، ومن بعد على ＋ باش تعرفي أكثر.</span><button type="button" aria-label="سدّي">×</button>';
+ hint.innerHTML='<span>'+t.help+'</span><button type="button" aria-label="'+t.close+'">×</button>';
  const skips=Number(readPref(tourKey)||0);
  hint.hidden=true;
  if(!test)lessons.set(at,()=>{
@@ -184,7 +192,7 @@ function paginate(size){
    const count=units.length;
    let offset=0;
    while(offset<count){
-    let base=offset?{...source,offset,image:null,painted:false,spot:false,plate:false,label:'تتمة · '+source.label}:source;
+    let base=offset?{...source,offset,image:null,painted:false,spot:false,plate:false,label:t.continued+' · '+source.label}:source;
     const part=end=>({...base,[field]:units.slice(offset,end),quote:end===count?source.quote:null,extra:end===count?source.extra:null});
     let candidate=part(count);
     if(fits(candidate)){
@@ -196,7 +204,7 @@ function paginate(size){
     }
     if(candidate.extra&&expanded.has(source.id)&&fits({...candidate,collapsed:true})){
      result.push({...candidate,collapsed:true,hasNextNote:true});
-     result.push({id:source.id,offset:count,title:source.title,label:'المزيد',chapter:source.chapter,text:[source.extra],supplement:true});
+     result.push({id:source.id,offset:count,title:source.title,label:t.detail,chapter:source.chapter,text:[source.extra],supplement:true});
      break;
     }
     let end=count-1;
@@ -205,7 +213,7 @@ function paginate(size){
      // A short viewport may only have space for a plate and its heading.
      if(base.image){
       result.push({...part(offset),artOnly:true});
-      const rest={...candidate,image:null,painted:false,plate:false,spot:false,label:'تتمة · '+base.label};
+      const rest={...candidate,image:null,painted:false,plate:false,spot:false,label:t.continued+' · '+base.label};
       base=rest;
       if(fits(rest)){result.push(rest);break}
       candidate=rest;
@@ -216,7 +224,7 @@ function paginate(size){
      if(offset+1<count){first.extra=null;first.quote=null}
      if(first.extra&&expanded.has(source.id)&&!fits(first)){
       result.push({...first,collapsed:true,hasNextNote:true});
-      result.push({id:source.id,offset:count,title:source.title,label:'المزيد',chapter:source.chapter,text:[source.extra],supplement:true});
+      result.push({id:source.id,offset:count,title:source.title,label:t.detail,chapter:source.chapter,text:[source.extra],supplement:true});
      }else result.push(first);
      offset++;
     }else{
@@ -265,7 +273,12 @@ function leaf(at,data=pages[at],test=false){
   page.classList.add('endpaper',data.endpaper);
   const close=document.createElement('button');
   close.className='end-art';
-  close.setAttribute('aria-label',data.endpaper==='right'?'من عام لثلاثة · رجعي للغلاف':'رجعي للغلاف');
+  close.setAttribute('aria-label',data.endpaper==='right'?t.title+' · '+t.back:t.back);
+  if(data.endpaper==='right'&&lang!=='ary'){
+   const title=document.createElement('span');
+   title.textContent=t.title;
+   close.append(title);
+  }
   close.onclick=()=>document.querySelector('#back-cover').click();
   page.append(close);
   return page;
@@ -303,7 +316,7 @@ function leaf(at,data=pages[at],test=false){
   const note=document.createElement('details');
   note.className='extra-note';
   const summary=document.createElement('summary');
-  summary.textContent='بغيت نعرف أكثر';
+  summary.textContent=t.more;
   const text=document.createElement('p');text.textContent=data.extra;
   note.append(summary,text);content.append(note);
   attachInterest(content,note,at,test);
@@ -325,7 +338,7 @@ function update(){
  document.querySelector('#next').disabled=!engine?.canTurn('next');
  const visible=engine?.getVisiblePages()||[];
  document.querySelector('#count').textContent=visible.length?visible.map(n=>n+1).join('–'):String(index+1);
- document.querySelector('#count').setAttribute('aria-label',`الصفحة ${index+1} من ${pages.length}`);
+ document.querySelector('#count').setAttribute('aria-label',`${t.page} ${index+1} ${t.of} ${pages.length}`);
 }
 const placeKey='ivanbook.place';
 function resumePage(){
@@ -334,8 +347,9 @@ function resumePage(){
 }
 function labelCover(){
  const n=resumePage();
- document.querySelector('#begin-label').textContent=n?'كمّلي القراية · '+(n+1):'بداي القراية';
+ document.querySelector('#begin-label').textContent=n?t.resume:t.start;
 }
+setupLanguage(()=>reading.hidden?null:readingAnchor);
 labelCover();
 if(!rtl){
  document.querySelector('#previous').textContent='←';
@@ -357,9 +371,9 @@ function leafDimensions(){
  const width=Math.max(1,Math.floor(sheets.clientWidth/(single.matches?1:2)));
  return {width,height:Math.max(1,sheets.clientHeight),minWidth:single.matches?Math.max(120,Math.floor(width*.55)):220};
 }
-function open(at,resuming=false){
+function open(at,resuming=false,anchor=null){
  cover.hidden=true;reading.hidden=false;document.body.classList.add('book-open');
- let pos;
+ let pos=anchor;
  if(resuming&&at>0)try{pos=JSON.parse(readPref(placeKey+'.anchor'))}catch{}
  if(engine){engine.update();reflow();go(pos?locate(pos):Math.min(at,pages.length-1));return}
  const size=leafDimensions();
@@ -411,7 +425,7 @@ document.querySelector('#open').onclick=()=>{open(resumePage(),true);showCorner(
 document.querySelector('#previous').onclick=()=>flip(-1);
 document.querySelector('#next').onclick=()=>flip(1);
 function normalized(value){
- return value.toLocaleLowerCase().replace(/[\u0640\u064b-\u065f\u0670]/g,'').replace(/[آأإ]/g,'ا').trim();
+ return value.toLocaleLowerCase().replace(/[’‘]/g,"'").normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').replace(/[\u0640\u064b-\u065f\u0670]/g,'').replace(/[آأإ]/g,'ا').trim();
 }
 function excerpt(node,raw,term){
  const position=normalized(raw).indexOf(term);
@@ -449,14 +463,14 @@ function renderLookup(filter){
   };
   row.append(button);matches.append(row);
  }
- if(term&&!entries.length){const row=document.createElement('li');row.className='no-match';row.textContent='ما لقيناش نتيجة.';matches.append(row);}
+ if(term&&!entries.length){const row=document.createElement('li');row.className='no-match';row.textContent=t.empty;matches.append(row);}
 }
 function showLookup(search){
  if(engine?.isAnimating())return;
  focusBeforeDialog=document.activeElement;
  query.value='';document.querySelector('#search-label').hidden=!search;
  lookup.classList.toggle('search-mode',search);
- document.querySelector('#lookup-title').textContent=search?'البحث':'الفهرس';
+ document.querySelector('#lookup-title').textContent=search?t.search:t.toc;
  renderLookup(search);
  veil.classList.toggle('search-veil',search);
  veil.hidden=false;
@@ -481,8 +495,9 @@ lookup.addEventListener('close',()=>{
  veil.hidden=true;sheets.inert=false;
  focusBeforeDialog?.focus({preventScroll:true});
 });
-document.querySelector('#back-cover').onclick=()=>{lookup.close();reading.hidden=true;labelCover();cover.hidden=false;document.body.classList.remove('book-open');history.replaceState(null,'',location.pathname);document.querySelector('#open').focus();};
+document.querySelector('#back-cover').onclick=()=>{lookup.close();reading.hidden=true;labelCover();cover.hidden=false;document.body.classList.remove('book-open');history.replaceState(null,'',location.pathname+location.search);document.querySelector('#open').focus();};
 document.addEventListener('keydown',event=>{
+ if(event.target.tagName==='SELECT')return;
  if(lookup.open){if(event.key==='Escape')lookup.close();return;}
  if(reading.hidden)return;
  if(event.key==='ArrowLeft')flip(rtl?1:-1);
@@ -533,6 +548,8 @@ window.addEventListener('pointerup',event=>{
  setTimeout(verify,160);
 },{capture:true});
 function followPageLink(){
+ const saved=/^#s(\d+)\.(\d+)$/.exec(location.hash);
+ if(saved&&originals[+saved[1]])return open(0,false,{id:+saved[1],offset:+saved[2]});
  const start=/^#p(\d+)$/.exec(location.hash);
  if(start&&Number(start[1])>=1&&Number(start[1])<200)open(Number(start[1])-1);
 }

@@ -405,3 +405,62 @@ html:has(#lookup[open]:not(.search-mode)){overflow:hidden;overscroll-behavior:no
  }
  .leaf.marginal .votes{clear:both}
 }
+
+/* The language control stays on the binding and in the contents. */
+.language{position:relative;display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;background:#ffffff16;color:white;font:23px/1 system-ui;cursor:pointer}
+.language select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.language:focus-within{outline:2px solid #ffe1a1}
+.cover .language{position:absolute;inset-inline-end:5%;top:max(3dvh,env(safe-area-inset-top));background:#192d20da;box-shadow:0 3px 12px #0002}
+.dialog-head .language{margin-inline-start:auto;margin-inline-end:10px}
+.search-mode .language{display:none}
+html[dir=ltr]{font-family:Georgia,'Times New Roman',serif}
+html[dir=ltr] .reading>header{direction:rtl}
+html[dir=ltr] .search-pill{padding:0 54px 0 16px}
+html[dir=ltr] .votes+.extra-note summary{padding:0 90px 0 0}
+html[dir=ltr] .votes{direction:ltr}
+html[dir=ltr] .leaf p,html[dir=ltr] .leaf blockquote{
+ font-size:clamp(18px,1.47vw,22px);line-height:1.43;overflow-wrap:anywhere;hyphens:auto;
+}
+html[dir=ltr] .leaf h2{font-size:clamp(28px,3.2vw,46px);line-height:1.08;overflow-wrap:anywhere;text-wrap:balance}
+html[dir=ltr] .leaf .kicker{font-size:15px;line-height:1.4}
+html[dir=ltr] .extra-note,html[dir=ltr] .interest,html[dir=ltr] .tip{font-size:17px;line-height:1.38}
+html[dir=ltr] #lookup:not(.search-mode) li button{font-size:clamp(19px,2.6dvh,25px)}
+html[dir=ltr] #lookup:not(.search-mode) #lookup-title{font-size:clamp(26px,4dvh,40px)}
+html[dir=ltr] .search-mode li button{font-size:19px}
+html[dir=ltr] .front-board .begin{font-size:clamp(17px,2.3dvh,21px)}
+html:not([lang=ary]) .jacket-art{
+ width:min(100%,55dvh);aspect-ratio:904/762;
+ background-position:69% 89%;background-size:121.13% 188.58%;
+ mask-image:linear-gradient(90deg,transparent,black 5% 95%,transparent),linear-gradient(transparent,black 9% 96%,transparent);
+}
+.lettering{color:#ffe7a6;text-align:center;max-width:90%;text-shadow:0 2px 2px #0009;line-height:1.18;text-wrap:balance}
+.lettering strong{display:block;font-size:min(11vw,6.8dvh);font-weight:400;line-height:1.06;margin-bottom:.4em}
+.lettering span{font-size:min(5vw,2.7dvh);display:block;color:#fff0cd}
+html:not([lang=ary]) .front-board{padding-top:max(8dvh,54px);gap:1dvh}
+html:not([lang=ary]) .right .end-art{
+ display:flex;align-items:start;justify-content:center;
+ background:linear-gradient(transparent 78%,var(--paper)),url(reading-page.jpg) center bottom / 100% auto no-repeat;
+ background-size:100% 100%,contain;background-position:center,center 95%;
+}
+.right .end-art span{font-size:clamp(28px,4dvh,48px);padding:12% 6% 3%;color:#29452f;text-shadow:0 0 8px white;line-height:1.12}
+@media(max-height:620px){
+ html:not([lang=ary]) .jacket-art{width:min(100%,44dvh)}
+ html:not([lang=ary]) .lettering strong{font-size:5.7dvh}
+ html:not([lang=ary]) .lettering span{font-size:2.65dvh}
+ html[dir=ltr] .leaf p,html[dir=ltr] .leaf blockquote{font-size:17px;line-height:1.35}
+}
+html:not([lang=ary]) .right .end-art{
+ align-items:flex-end;height:100%;background:none;
+}
+html:not([lang=ary]) .right .end-art::before{
+ content:"";position:absolute;inset:0 0 25%;
+ background:url(reading-page.jpg) center top / 100% auto no-repeat;
+ mask-image:linear-gradient(black 86%,transparent);
+}
+.right .end-art span{position:relative;padding:0 7% 0;align-self:center;top:32%;text-wrap:balance}
+@media(min-width:1000px) and (min-height:650px) and (orientation:landscape){
+ .sheets.stf__parent .leaf.marginal .replica-content:has(details[open]){display:flex}
+ .leaf.marginal .replica-content:has(details[open]) figure.illustrated{width:100%;aspect-ratio:auto;margin:0}
+}
+
+.cover:not(:has(.language)) .jacket-art,.cover:not(:has(.language)) .begin{visibility:hidden}

@@ -9,4 +9,4 @@ Localize the cover, index, chapters, existing and future additions, prompts, fee
 
 Publish a new addition only when all five texts have been reviewed and can go live together. Do not show its notification before then. Keep the original question distinct from the translated editorial answer. Never add identifiable family details from a reader's question to a public edition.
 
-Current published content: Darija edition only. Do not add a live selector until the other editions contain the entire book.
+All five editions ship together. Darija is the default. Use ?lang=ary, ar, en, fr or ru. The 23 translated entries follow the assembled reading order before references. Keep paragraph offsets, notes, captions and artwork aligned. Test all five after editing the source.
