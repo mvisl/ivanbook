@@ -349,6 +349,7 @@ function labelCover(){
  const n=resumePage();
  document.querySelector('#begin-label').textContent=n?t.resume:t.start;
 }
+document.querySelector('.book-spine span').textContent=t.title;
 setupLanguage(()=>reading.hidden?null:readingAnchor);
 labelCover();
 if(!rtl){
